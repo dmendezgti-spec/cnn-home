@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>URL Caller</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            margin: 0;
+
+            /* Eliminar el margen del cuerpo */
+
+            background-color: #f4f4f4;
+
+        }
+
+
+
+        .container {
+
+            max-width: 1280px;
+
+            /* Establecer el ancho máximo de la zona segura */
+
+            margin: 0 auto;
+
+            /* Centrar el contenedor */
+
+            padding: 20px;
+
+            /* Agregar un poco de espacio interno */
+
+        }
+
+
+
+        h3 {
+
+            margin-bottom: 10px;
+
+        }
+
+
+
+        button {
+
+            background-color: #007bff;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 5px;
+
+            padding: 10px 15px;
+
+            cursor: pointer;
+
+            margin: 5px;
+
+            transition: background-color 0.3s;
+
+        }
+
+
+
+        button:disabled {
+
+            background-color: #ccc;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        button:hover:not(:disabled) {
+
+            background-color: #0056b3;
+
+        }
+
+
+
+        #url-selection {
+
+            margin-bottom: 20px;
+
+            padding: 15px;
+
+            background-color: white;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 20px;
+
+        }
+
+
+
+        th,
+
+        td {
+
+            padding: 10px;
+
+            text-align: left;
+
+            border-bottom: 1px solid #ddd;
+
+            width: 20%;
+
+            /* Asegura que las columnas se distribuyan equitativamente */
+
+        }
+
+
+
+        th {
+
+            background-color: #007bff;
+
+            color: white;
+
+        }
+
+
+
+        .status-success {
+
+            background-color: #d4edda;
+
+            color: #155724;
+
+        }
+
+
+
+        .status-error {
+
+            background-color: #f8d7da;
+
+            color: #721c24;
+
+        }
+
+
+
+        .status-pending {
+
+            background-color: #fff3cd;
+
+            color: #856404;
+
+        }
+
+
+
+        @media (max-width: 600px) {
+
+            body {
+
+                margin: 10px;
+
+            }
+
+
+
+            button {
+
+                padding: 8px 10px;
+
+                font-size: 14px;
+
+            }
+
+
+
+            th,
+
+            td {
+
+                font-size: 14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <div class="container"> <!-- Agregado el contenedor -->
+
+        <div id="url-selection">
+
+            <h3>Selecciona las URLs a cargar:</h3>
+
+            <button id="select-all-button">Marcar Todo</button>
+
+            <button id="deselect-all-button">Desmarcar Todo</button>
+
+            <form id="url-form">
+
+                <!-- Las URLs se agregarán dinámicamente aquí -->
+
+            </form>
+
+        </div>
+
+
+
+        <button id="load-urls-button">Cargar URLs</button>
+
+
+
+        <table id="network-status-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>URL</th>
+
+                    <th>Estado</th>
+
+                    <th>Código de Estado</th> <!-- Nueva columna para códigos de estado -->
+
+                    <th>Tiempo (mm:ss)</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <!-- Las filas se añadirán dinámicamente aquí -->
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+    <script>
+
+
+
+        let intervalIds = {};
+
+
+
+        const urls = [
+
+            // 'https://backend.cnn.test/cron_templates/index/cron_index.php',
+
+            // 'https://backend.cnn.test/cron_templates/index/cron_index_mobile.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/index_holos/cron_index.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/index_holos/cron_index_mobile.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/categories_holos/cron_index_category.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/categories_holos/cron_index_category_mobile.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/menus/cron_menu.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/menus/cron_menu_mobile.php',
+
+            'https://b-cnn.dpsgo.com/cron_templates/real_time/real_time.php',
+
+        ];
+
+
+
+        // Función para obtener el color de fondo según el código de estado
+
+        function getStatusColor(statusCode) {
+
+            if (statusCode >= 200 && statusCode < 300) {
+
+                return 'background-color: #d4edda;'; // Éxito (200-299)
+
+            } else if (statusCode >= 300 && statusCode < 400) {
+
+                return 'background-color: #fff3cd;'; // Redirección (300-399)
+
+            } else if (statusCode >= 400 && statusCode < 500) {
+
+                return 'background-color: #f8d7da;'; // Errores del cliente (400-499)
+
+            } else if (statusCode >= 500) {
+
+                return 'background-color: #f5c6cb;'; // Errores del servidor (500+)
+
+            }
+
+            return ''; // Sin color si no hay código
+
+        }
+
+
+
+        const tableBody = document.querySelector('#network-status-table tbody');
+
+        const loadUrlsButton = document.querySelector('#load-urls-button');
+
+        const urlForm = document.querySelector('#url-form');
+
+        const selectAllButton = document.querySelector('#select-all-button');
+
+        const deselectAllButton = document.querySelector('#deselect-all-button');
+
+
+
+        // Función para generar checkboxes para las URLs
+
+        function generateUrlCheckboxes() {
+
+            urls.forEach(url => {
+
+                const checkboxWrapper = document.createElement('div');
+
+                const checkbox = document.createElement('input');
+
+                checkbox.type = 'checkbox';
+
+                checkbox.value = url;
+
+                checkbox.id = `url-${url}`;
+
+
+
+                const label = document.createElement('label');
+
+                label.htmlFor = `url-${url}`;
+
+                label.textContent = url;
+
+
+
+                checkboxWrapper.appendChild(checkbox);
+
+                checkboxWrapper.appendChild(label);
+
+                urlForm.appendChild(checkboxWrapper);
+
+            });
+
+        }
+
+
+
+        // Función para añadir o actualizar una fila en la tabla
+
+        function updateTableRow(url, status, statusCode = '', responseTime = '', isFinalRow = false) {
+
+            let row = document.querySelector(`[data-url="${url}"]`);
+
+
+
+            if (!row) {
+
+                row = document.createElement('tr');
+
+                row.setAttribute('data-url', url);
+
+
+
+                const urlCell = document.createElement('td');
+
+                const link = document.createElement('a');
+
+                link.href = url;
+
+                link.target = '_blank';
+
+                link.textContent = url;
+
+                urlCell.appendChild(link);
+
+                row.appendChild(urlCell);
+
+
+
+                const statusCell = document.createElement('td');
+
+                statusCell.textContent = status;
+
+                row.appendChild(statusCell);
+
+
+
+                const statusCodeCell = document.createElement('td');
+
+                statusCodeCell.textContent = statusCode || 'N/A';
+
+                row.appendChild(statusCodeCell);
+
+
+
+                const timeCell = document.createElement('td');
+
+                timeCell.textContent = responseTime || '00:00';
+
+                row.appendChild(timeCell);
+
+
+
+                if (!isFinalRow) {
+
+                    const buttonCell = document.createElement('td');
+
+                    const retryButton = document.createElement('button');
+
+                    retryButton.textContent = 'Reintentar';
+
+                    retryButton.disabled = true;
+
+                    retryButton.onclick = () => retryUrl(url, retryButton);
+
+                    buttonCell.appendChild(retryButton);
+
+                    row.appendChild(buttonCell);
+
+                }
+
+
+
+                tableBody.appendChild(row);
+
+            } else {
+
+                const statusCell = row.querySelector('td:nth-child(2)');
+
+                const statusCodeCell = row.querySelector('td:nth-child(3)');
+
+                const timeCell = row.querySelector('td:nth-child(4)');
+
+
+
+                statusCell.textContent = status;
+
+                statusCodeCell.textContent = statusCode;
+
+                timeCell.textContent = responseTime;
+
+
+
+                // Actualiza el color de fondo según el código de estado
+
+                row.style = getStatusColor(statusCode);
+
+            }
+
+
+
+            // Actualiza el color de fondo cuando la solicitud se complete
+
+            if (statusCode) {
+
+                row.style = getStatusColor(statusCode);
+
+            }
+
+        }
+
+
+
+        // Función para reintentar una URL
+
+        function retryUrl(url, button) {
+
+            button.disabled = true;
+
+            updateTableRow(url, 'Reintentando...', 'N/A', '00:00');
+
+
+
+            const startTime = performance.now();
+
+            let elapsedTime = 0;
+
+
+
+            const intervalId = setInterval(() => {
+
+                elapsedTime++;
+
+                const minutes = String(Math.floor(elapsedTime / 60)).padStart(2, '0');
+
+                const seconds = String(elapsedTime % 60).padStart(2, '0');
+
+                updateTableRow(url, 'Reintentando...', 'N/A', `${minutes}:${seconds}`);
+
+            }, 1000);
+
+
+
+            fetch(url, { cache: 'no-store' })
+
+                .then(response => {
+
+                    const endTime = performance.now();
+
+                    clearInterval(intervalId);
+
+                    const responseTime = Math.round((endTime - startTime) / 1000);
+
+                    const minutes = String(Math.floor(responseTime / 60)).padStart(2, '0');
+
+                    const seconds = String(responseTime % 60).padStart(2, '0');
+
+
+
+                    // Actualiza la fila con el resultado de la solicitud
+
+                    updateTableRow(url, 'Solicitud completada', response.status, `${minutes}:${seconds}`);
+
+                })
+
+                .catch(error => {
+
+                    const endTime = performance.now();
+
+                    clearInterval(intervalId);
+
+                    const responseTime = Math.round((endTime - startTime) / 1000);
+
+                    const minutes = String(Math.floor(responseTime / 60)).padStart(2, '0');
+
+                    const seconds = String(responseTime % 60).padStart(2, '0');
+
+
+
+                    // Actualiza la fila con el error
+
+                    updateTableRow(url, `Error al intentar llamar: ${error.message}`, 'N/A', `${minutes}:${seconds}`);
+
+                })
+
+                .finally(() => {
+
+                    button.disabled = false; // Reactiva el botón después de completar
+
+                });
+
+        }
+
+
+
+        // Función para limpiar la tabla
+
+        function clearTable() {
+
+            tableBody.innerHTML = ''; // Limpia todas las filas
+
+        }
+
+
+
+        // Función que carga las URLs seleccionadas sin cache y muestra el estado
+
+        // Función que carga las URLs seleccionadas sin cache y muestra el estado
+
+        async function callUrlsWithoutCacheAndShowStatus() {
+
+            clearTable();
+
+            loadUrlsButton.disabled = true;
+
+
+
+            const selectedUrls = Array.from(urlForm.querySelectorAll('input[type="checkbox"]:checked')).map(checkbox => checkbox.value);
+
+
+
+            if (selectedUrls.length === 0) {
+
+                alert('Por favor, selecciona al menos una URL.');
+
+                loadUrlsButton.disabled = false;
+
+                return;
+
+            }
+
+
+
+            try {
+
+                const fetchPromises = selectedUrls.map(url => {
+
+                    updateTableRow(url, 'Enviando solicitud...');
+
+
+
+                    const startTime = performance.now();
+
+                    let elapsedTime = 0;
+
+
+
+                    const intervalId = setInterval(() => {
+
+                        elapsedTime++;
+
+                        const minutes = String(Math.floor(elapsedTime / 60)).padStart(2, '0');
+
+                        const seconds = String(elapsedTime % 60).padStart(2, '0');
+
+                        updateTableRow(url, 'Enviando solicitud...', 'N/A', `${minutes}:${seconds}`);
+
+                    }, 1000);
+
+
+
+                    return fetch(url, { cache: 'no-store' })
+
+                        .then(response => {
+
+                            const endTime = performance.now();
+
+                            clearInterval(intervalId);
+
+                            const responseTime = Math.round((endTime - startTime) / 1000);
+
+                            const minutes = String(Math.floor(responseTime / 60)).padStart(2, '0');
+
+                            const seconds = String(responseTime % 60).padStart(2, '0');
+
+
+
+                            updateTableRow(url, 'Solicitud completada', response.status, `${minutes}:${seconds}`);
+
+                        })
+
+                        .catch(error => {
+
+                            const endTime = performance.now();
+
+                            clearInterval(intervalId);
+
+                            const responseTime = Math.round((endTime - startTime) / 1000);
+
+                            const minutes = String(Math.floor(responseTime / 60)).padStart(2, '0');
+
+                            const seconds = String(responseTime % 60).padStart(2, '0');
+
+
+
+                            updateTableRow(url, `Error al intentar llamar: ${error.message}`, 'N/A', `${minutes}:${seconds}`);
+
+                        });
+
+                });
+
+
+
+                await Promise.all(fetchPromises);
+
+
+
+                const retryButtons = document.querySelectorAll('button');
+
+                retryButtons.forEach(button => {
+
+                    button.disabled = false;
+
+                });
+
+
+
+            } catch (error) {
+
+                updateTableRow('final', 'Error en el proceso de solicitudes.', true);
+
+            } finally {
+
+                loadUrlsButton.disabled = false;
+
+            }
+
+        }
+
+
+
+        // Funciones para marcar y desmarcar todos
+
+        function selectAllUrls() {
+
+            const checkboxes = urlForm.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+
+                checkbox.checked = true;
+
+            });
+
+        }
+
+
+
+        function deselectAllUrls() {
+
+            const checkboxes = urlForm.querySelectorAll('input[type="checkbox"]');
+
+            checkboxes.forEach(checkbox => {
+
+                checkbox.checked = false;
+
+            });
+
+        }
+
+
+
+        // Inicializa la generación de checkboxes
+
+        generateUrlCheckboxes();
+
+
+
+        // Asigna las funciones a los botones
+
+        loadUrlsButton.onclick = callUrlsWithoutCacheAndShowStatus;
+
+        selectAllButton.onclick = selectAllUrls;
+
+        deselectAllButton.onclick = deselectAllUrls;
+
+
+
+    </script> <!-- Asegúrate de enlazar tu JS -->
+
+</body>
+
+
+
+</html>

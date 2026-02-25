@@ -1,0 +1,189 @@
+<script id="tags_posts_template" type="text/x-handlebars-template">
+
+  <div class="main-tags | the-article__tags | all:my-start-20 all:my-end-32">
+    {{#each post_tags}}
+
+      {{#if primary}} 
+        <a href="<!--#echo encoding='none' var='domain_search' default='' -->/tag/{{slug}}/" class="main-tags__item" style=" border-color: #af9827; color: #f3f1ec; background-color: #af9827;" >#{{{name}}}</a>
+      {{else}}
+        <a href="<!--#echo encoding='none' var='domain_search' default='' -->/tag/{{slug}}/" class="main-tags__item" >#{{{name}}}</a>
+      {{/if}}
+
+    {{/each}}
+  </div>
+  
+</script>
+
+<script id="tags_posts_videos_template" type="text/x-handlebars-template">
+  <div class="main-tags main-tags--bigger | mobile:margin-block-start-28 desktop:margin-block-start-60 mobile:margin-block-end-32 desktop:margin-block-end-40">
+    <div class="main-tags__container">
+      <strong class="main-tags__title | u-text-uppercase">Temas</strong>
+
+      <ul class="main-tags__list | all:margin-block-start-20">
+        {{#each post_tags}}
+          <li class="main-tags__item">
+            <h3 class="u-fw-400 u-fs-inherit">
+              <a href="<!--#echo encoding='none' var='domain_search' default='' -->/tag/{{slug}}/" class="main-tags__permalink">{{{name}}}</a>
+            </h3>
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+</script>
+
+<!-- TE PUEDE INTERESAR -->
+<script id="js_te_puede_interesar_template" type="text/x-handlebars-template">
+
+  <div class="js-link-static | main-article-box | all:margin-block-28">
+    <strong class="main-article-box__title | u-text-uppercase">Te puede interesar:</strong>
+
+    <div class="main-article-box__body | all:margin-block-start-16">
+      {{#each posts}}
+        <figure class="main-article-box__card main-article-box-card | all:margin-block-end-20">
+          <a href="<!--#echo encoding='none' var='domain' default='' -->{{post_link}}" class="main-article-box-card__media">
+            <img src="{{imagen_post}}" alt="{{post_title}}" class="main-article-box-card__image | u-aspect-ratio" style="--aspect-ratio: 300/169;" loading="lazy"/>
+          </a>
+
+          <figcaption class="main-article-box-card__caption">
+            <strong class="main-article-box-card__title">
+              <a href="<!--#echo encoding='none' var='domain' default='' -->{{post_link}}" class="main-article-box-card__permalink">{{{post_title}}}</a>
+            </strong>
+
+            <p class="main-article-box-card__text | u-hide-in-mobile">
+              {{{extracto}}}
+            </p>
+          </figcaption>
+        </figure>
+      {{/each}}
+
+    </div>
+  </div>
+
+</script>
+
+<script id="js_te_puede_interesar_video_template" type="text/x-handlebars-template">
+  <section id="te-puede-interesar" class="main-section | mobile:margin-block-start-32 mobile:margin-block-end-32 desktop:margin-block-start-40 desktop:margin-block-end-84">
+    <div class="main-section__container">
+      <header class="main-section__header | all:margin-block-end-16">
+        <strong class="main-section__title | u-the-title u-text-uppercase">Te puede interesar</strong>
+      </header>
+
+      <div class="main-section__body">
+        <div class="main-card-list | _row">
+          {{#each posts}}
+
+
+            {{#if format_video}}
+
+              <figure class="main-card-list__item main-card | _col-md-6">
+                <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__media">
+                  <img src="<!--#echo encoding='none' var='domain_image' default='' -->{{imagen_post}}" alt="{{post_title}}" class="main-card__image">
+                </a>
+
+                <figcaption class="main-card__caption">
+                  <strong class="main-card__title">
+                    <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__permalink">
+                      {{{post_title}}}
+                    </a>
+                  </strong>
+
+                  <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__button main-card-button | u-text-uppercase">
+                    <i class="main-card-button__icon | fa-regular fa-circle-play"></i>
+                    <span class="main-card-button__label">Ver video</span>
+                  </a>
+                </figcaption>
+              </figure>
+
+            {{else}}
+
+              <figure class="main-card-list__item main-card main-card--secondary | _col-md-6">
+                <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__media">
+                  <img src="<!--#echo encoding='none' var='domain_image' default='' -->{{imagen_post}}" alt="{{post_title}}" class="main-card__image">
+                </a>
+
+                <figcaption class="main-card__caption">
+                  <strong class="main-card__title">
+                    <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__permalink">
+                      {{{post_title}}}
+                    </a>
+                  </strong>
+
+                  <a href="<!--#echo encoding='none' var='domain' default='' -->/{{post_link}}" class="main-card__button main-card-button | u-text-uppercase">
+                    <i class="main-card-button__icon | fa-solid fa-plus"></i>
+                    <span class="main-card-button__label">Leer más</span>
+                  </a>
+                </figcaption>
+              </figure>
+
+            {{/if}}
+
+          {{/each}}
+
+        </div>
+      </div>
+    </div>
+  </section>
+</script>
+
+<script id="js_inline_content_lee_tambien_template" type="text/x-handlebars-template">
+
+  {{#each posts}}
+  <div class="the-box">
+    <div class="the-box__header | all:my-end-16">
+      <strong class="the-box__title | the-title">Relacionado</strong>
+    </div>
+
+    <div class="the-box__body">
+      <article class="the-box__card | main-card" data-orientation="lateral" >
+        <div class="main-card__media">
+          <img loading="lazy" src="{{imagen_src}}" alt="{{post_title}}" width="120" height="68" class="main-card__image | u-aspect-ratio" style="--aspect: 16/9;" >
+        </div>
+
+        <h2 class="main-card__title">
+          <a href="<!--#echo encoding='none' var='domain' default='' -->/{{url}}" class="main-card__link">
+            {{{titulo}}}
+          </a>
+        </h2>
+      </article>
+    </div>
+  </div>
+  {{/each}}
+
+</script>
+
+<script id="embed-rudo-template" type="text/x-handlebars-template">
+  <iframe
+      id=""
+      class="vrudo"
+      src="{{{url}}}"
+      width="{{width}}"
+      height="{{height}}"
+      allowscriptaccess="always"
+      allowfullscreen="true"
+      webkitallowfullscreen="true"
+      frameborder="0"
+      scrolling="no"
+      allow="autoplay" >
+  </iframe>
+</script>
+
+
+<script id="js-bradcrumbs_templates" type="text/x-handlebars-template">
+  {{#each posts}}
+    <li class="main-bradcrumbs__item">
+      <a href="<!--#echo encoding='none' var='domain' default='' -->/{{url}}" 
+         class="main-bradcrumbs__link">
+        {{name}}
+      </a>
+    </li>
+  {{/each}}
+</script>
+
+<!-- AUTORES EXTRAS -->
+<script id="js_inline_autores_extra_template" type="text/x-handlebars-template">
+    {{{title}}}
+    {{#each posts}}
+      <a href="/autores/{{slug}}/" class="main-article-heading__link" title="{{name}}">{{{name}}}</a>{{separator @index ../posts.length}}
+    {{/each}}
+</script>

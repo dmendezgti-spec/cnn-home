@@ -1,0 +1,45 @@
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+<!--#if expr="$segment_url = /page/contacto/" -->
+  <link href="https://publiccl1.fidelizador.com/css/jquery.ui.css" rel="stylesheet" media="all">
+  <script>
+    document.onreadystatechange=function() {
+        if (document.readyState === 'complete') {
+            var charset = document.charset && document.charset !== "windows-1252" ?
+                document.charset : 'UTF-8';
+            document.getElementById("fide-embed-form").acceptCharset =  charset;
+        }
+    };
+  </script>
+<!--#endif -->
+
+<main class="main">
+  <div class="main__container | u-container">
+    <article class="main-page | all:py-48">
+      <header class="main-page__header | all:my-end-24">
+        <h1 class="main-page__title | the-title" data-style="inner">
+          <!--#echo encoding="none" var="post_title" default="" -->
+        </h1>
+      </header>
+
+      <div class="main-page__body | the-text" data-disabled-border="true">
+        <!--#echo encoding="none" var="post_content" default="" -->
+      </div>
+    </article>
+  </div>
+</main>
+
+
+<script id="segmentation_js_vars">
+  var global_url_post        = '<!--#echo encoding="url" var="url_post" default="" -->';
+  var global_publicador_name = '<!--#echo encoding="none" var="post_autor" default="" -->';
+  var global_post_segment_url = '<!--#echo encoding="url" var="segment_url" default="" -->';
+  var global_in_single       = true;
+
+  var global_section          = 'page';
+  var global_device           = "desktop";
+
+  var global_post_id          = '';
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

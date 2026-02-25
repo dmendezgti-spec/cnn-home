@@ -1,0 +1,30 @@
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+<main class="main">
+  <div class="main__container | u-container">
+    <article class="main-page | all:py-48">
+      <header class="main-page__header | all:my-end-24">
+        <h1 class="main-page__title | the-title" data-style="inner">
+          <!--#echo encoding="none" var="post_title" default="" -->
+        </h1>
+      </header>
+
+      <div class="main-page__body | the-text" data-disabled-border="true">
+        <!--#echo encoding="none" var="post_content" default="" -->
+      </div>
+    </article>
+  </div>
+</main>
+
+<script id="segmentation_js_vars">
+  var global_url_post        = '<!--#echo encoding="url" var="url_post" default="" -->';
+  var global_publicador_name = '<!--#echo encoding="none" var="post_autor" default="" -->';
+  var global_in_single       = true;
+
+  var global_section          = 'page';
+  var global_device           = "mobile";
+
+  var global_post_id          = '';
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

@@ -1,0 +1,168 @@
+<!--#set var="is_page_programa" value="1" -->
+<!--#set var="page_portada_name" value="{{rtb_category_name}}" -->
+<!--#set var="page_portada_slug" value="{{rtb_category_slug}}" -->
+<!--#set var="page_portada_description" value="{{rtb_category_description}}" -->
+<!--#set var="page_portada_url_video" value="{{rtb_category_url_video}}" -->
+
+<!--#set var="programa_mostrar_presentador" value="{{rtb_programa_mostrar_presentador}}" -->
+<!--#set var="programa_presentador" value="{{rtb_programa_presentador}}" -->
+<!--#set var="programa_presentador_imagen" value="{{rtb_programa_presentador_imagen}}" -->
+<!--#set var="programa_presentador_biografia_presentador" value="{{rtb_programa_presentador_biografia_presentador}}" -->
+<!--#set var="programa_presentador_sitio_web_presentador" value="{{rtb_programa_presentador_sitio_web_presentador}}" -->
+
+<!--#set var="programa_presentador_rrss_facebook" value='{{rtb_programa_presentador_rrss_facebook}}' -->
+<!--#set var="programa_presentador_rrss_instagram" value='{{rtb_programa_presentador_rrss_instagram}}' -->
+<!--#set var="programa_presentador_rrss_linkedin" value='{{rtb_programa_presentador_rrss_linkedin}}' -->
+<!--#set var="programa_presentador_rrss_twitter" value='{{rtb_programa_presentador_rrss_twitter}}' -->
+<!--#set var="programa_presentador_rrss_tiktok" value='{{rtb_programa_presentador_rrss_tiktok}}' -->
+<!--#set var="programa_presentador_rrss_youtube" value='{{rtb_programa_presentador_rrss_youtube}}' -->
+
+
+<!--#set var="data_between_category_ld_json" value='{{data_between_category_ld_json}}' -->
+<!--#set var="title_seo_category" value="{{rtb_category_title_seo}}" -->
+<!--#set var="description_seo_category" value="{{rtb_category_description_seo}}" -->
+<!--#set var="image_category" value="{{rtb_category_image}}" -->
+<!--#set var="image_category_height" value="{{rtb_category_image_height}}" -->
+<!--#set var="image_category_width" value="{{rtb_category_image_width}}" -->
+
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+<main class="js-link-static | main | mobile:margin-block-20 desktop:margin-block-24">
+    <div class="main__container | u-container">
+
+      <div class="u-the-banner | all:margin-block-end-20">
+        <div
+          class="rtb_slot" 
+          data-adunit="top1"
+          data-slot="/21647681410/RADIOAGRICULTURA/programas_banner_2"
+          data-dimensions="[[970, 90], [320, 100]]"
+          data-section='<!--#echo encoding="none" var="ads_section" default="" -->'
+        ></div>
+      </div>
+
+      <article class="main-article | mobile:margin-block-end-20 desktop:margin-block-end-52">
+
+        <header class="main-article__header | all:margin-block-end-20">
+          <a href="{{rtb_category_slug_parent}}" class="main-article__bag | u-text-uppercase">Programación</a>
+
+          <h1 class="main-article__title">
+            <!--#echo encoding="none" var="page_portada_name" default="" -->
+            <!--#if expr="$programa_presentador" --> - <!--#endif -->
+            <!--#echo encoding="none" var="programa_presentador" default="" -->
+          </h1>
+
+          <p class="main-article__excerpt | all:margin-block-start--12 all:margin-block-end-4">
+            <!--#echo encoding="none" var="page_portada_description" default="" -->
+          </p>
+
+          <nav class="main-accordion | main-article__nav main-article-nav | js-main-accordion">
+            <div class="main-accordion__header | u-text-uppercase | main-article-nav__header | js-main-accordion-header">
+              <strong class="main-article-nav__title">Menú programa</strong>
+              <i class="main-accordion__icon | main-article-nav__icon | fa-solid fa-angle-down" aria-hidden="true"></i>
+            </div>
+
+            <div class="main-accordion__body | main-article-nav__body | u-text-uppercase">
+              <div class="main-accordion__wrapper | main-article-nav__wrapper">
+                <div class="main-accordion__content | main-article-nav__content">
+                  <ul class="main-article-nav__menu | u-reset-menu">
+                    <li class="main-article-nav__item">
+                      <a href="#ultimo-episodio" class="main-article-nav__permalink">Último episodio</a>
+                    </li>
+
+                    <li class="main-article-nav__item">
+                      <a href="#episodios-completos" class="main-article-nav__permalink">Episodios completos</a>
+                    </li>
+
+                    <li class="main-article-nav__item">
+                      <a href="#momentos" class="main-article-nav__permalink">Momentos</a>
+                    </li>
+
+                    <li class="main-article-nav__item">
+                      <a href="#noticias" class="main-article-nav__permalink">Noticias</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </header>
+
+        <div class="main-article__body">
+
+          <!-- ULTIMO EPISODIO -->
+          <section class="main-section | all:margin-block-end-40">
+
+            <header class="main-section__header | all:margin-block-end-12">
+              <h1 class="the-title | u-text-uppercase">Último episodio:</h1>
+            </header>
+
+            <div class="main-section__body">
+              <div class="main-article__media main-article-media | u-mobile-negative-margin">
+                <!--#if expr="$page_portada_url_video" -->
+                  <iframe
+                    width="560"
+                    height="315"
+                    src='<!--#echo encoding="none" var="page_portada_url_video" default="" -->'
+                    title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                    class="main-article-media__embed | u-aspect-ratio">
+                  </iframe>
+                <!--#else -->
+                  <img src="<!--#echo encoding='none' var='image_category' default='' -->" alt="<!--#echo encoding='none' var='post_title' default='' -->" class="main-article-media__image | u-aspect-ratio" width="842" height="457" style="--aspect-ratio: 842/457;" />
+                <!--#endif -->
+              </div>
+
+              <div class="main-article__socials main-article-socials | all:margin-block-start-16">
+                <a href="#" class="main-article-socials__item | fa-brands fa-linkedin"></a>
+                <a href="#" class="main-article-socials__item | fa-brands fa-facebook-f"></a>
+                <a href="#" class="main-article-socials__item | fa-brands fa-x-twitter"></a>
+                <a href="#" class="main-article-socials__item | fa-brands fa-instagram"></a>
+                <a href="#" class="main-article-socials__item | fa-solid fa-share"></a>
+              </div>
+            </div>
+            
+          </section>
+
+          <!-- EPISODIOS COMPLETOS -->
+          {{html_episodios_completos}}
+
+
+          <!-- LATERAL -->
+          <!--#include virtual='${path_relative_templates}/sections/generated/singles/single-aside.html' -->
+
+        </div>
+      </article>
+
+      {{html_momentos}}
+
+      {{html_noticias}}
+
+      <div class="u-the-banner u-negative-margin | mobile:margin-block-end-20 desktop:margin-block-end-52">
+        <div
+          class="rtb_slot" 
+          data-adunit="bottom_ad"
+          data-slot="/21647681410/RADIOAGRICULTURA/programas_banner_5"
+          data-dimensions="[[728, 90], [320, 100]]"
+          data-section='<!--#echo encoding="none" var="ads_section" default="" -->'
+        ></div>
+      </div>
+
+      <!-- ULTIMAS NOTICIAS -->
+      <!--#include virtual='${path_relative_templates}/sections/generated/singles/mas-noticias.html' -->
+
+    </div>
+</main>
+
+<script id="segmentation_js_vars">
+
+  var global_section          = '<!--#echo encoding="none" var="page_portada_slug" default="" -->';
+  var global_device           = "mobile";
+
+  var global_post_id = '';
+
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

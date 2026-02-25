@@ -1,0 +1,32 @@
+<!--#set var="is_portada_page" value="1" -->
+<!--#set var="page_portada_name" value="{{rtb_category_name}}" -->
+<!--#set var="page_portada_slug" value="{{rtb_category_slug}}" -->
+<!--#set var="page_portada_description" value="{{rtb_category_description}}" -->
+
+<!--#set var="data_between_category_ld_json" value='{{data_between_category_ld_json}}' -->
+<!--#set var="title_seo_category" value="{{rtb_category_title_seo}}" -->
+<!--#set var="description_seo_category" value="{{rtb_category_description_seo}}" -->
+<!--#set var="image_category" value="{{rtb_category_image}}" -->
+<!--#set var="image_category_height" value="{{rtb_category_image_height}}" -->
+<!--#set var="image_category_width" value="{{rtb_category_image_width}}" -->
+
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+<main class="js-link-static | main | mobile:padding-block-end-32 desktop:padding-block-end-104">
+  <div class="main__container banner-container | u-container">
+
+    {{html_content}}
+
+  </div>
+</main>
+
+<script id="segmentation_js_vars">
+
+  var global_section          = '<!--#echo encoding="none" var="page_portada_slug" default="" -->';
+  var global_device           = "desktop";
+
+  var global_post_id = '';
+
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

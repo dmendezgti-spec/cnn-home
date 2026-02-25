@@ -1,0 +1,101 @@
+<script>
+    $( ".js_search_form" ).submit(function( event ) {
+        event.preventDefault();
+
+        $this = $(this);
+        
+        var search    = $this.find('.js_search_input').val();
+        search        = search.replace(/ÃƒÂ¡/g,'a');
+        search        = search.replace(/ÃƒÂ©/g,'e');
+        search        = search.replace(/ÃƒÂ­/g,'i');
+        search        = search.replace(/ÃƒÂ³/g,'o');
+        search        = search.replace(/ÃƒÂº/g,'u');
+        search        = search.replace(/ÃƒÂ/g,'A');
+        search        = search.replace(/Ãƒâ€°/g,'E');
+        search        = search.replace(/ÃƒÂ/g,'I');
+        search        = search.replace(/Ãƒâ€œ/g,'O');
+        search        = search.replace(/ÃƒÅ¡/g,'U');
+        search        = search.replace(/ÃƒÂ±/g,'n');
+        search        = search.replace(/Ãƒâ€˜/g,'N');
+        search        = search.replace(/"/g,' ');
+        location.href = global_domain+'/search/'+encodeURIComponent(search)+'/';
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+ 
+    const container = document.querySelector(".js-iframe-envivo");
+    if(!container) return;
+
+    const playBtn = container.querySelector("#btn-play");
+
+    var url_iframe = container.dataset.url;
+    var det_iframe = container.dataset.det;
+
+    playBtn.addEventListener("click", function () {
+        container.innerHTML = `
+        <iframe
+            loading="lazy"
+            width="560"
+            height="315"
+            src="${url_iframe}"
+            title="${det_iframe}"
+            frameborder="0"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            class="main-section-grid__embed | u-aspect-ratio"
+        ></iframe>
+        `;
+    });
+    });
+</script>
+
+<script>
+
+    if(global_section === "single"){
+        // Botón de copiar enlace
+        // const copyLinkBtn = document.getElementById('copyLinkBtn');
+        // copyLinkBtn.addEventListener('click', function(e) {
+        //     e.preventDefault(); // Evita que el <a> recargue la página
+    
+        //     const url = window.location.href; // URL actual
+    
+        //     // Copiar al portapapeles
+        //     navigator.clipboard.writeText(url)
+        //     .then(() => {
+        //         alert('URL copiada al portapapeles'); // Feedback
+        //     })
+        //     .catch(err => {
+        //         console.error('Error al copiar la URL: ', err);
+        //     });
+        // });
+    
+        // Botón de compartir enlace
+        const shareLinkBtn = document.getElementById('shareLinkBtn');
+        shareLinkBtn.addEventListener('click', async function(e) {
+            e.preventDefault();
+    
+            const url = window.location.href; // URL actual
+    
+            // Usar la API de Web Share (si está disponible)
+            if (navigator.share) {
+            try {
+                await navigator.share({
+                title: document.title,
+                text: 'Mira este enlace:',
+                url: url
+                });
+                console.log('Enlace compartido con éxito');
+            } catch (err) {
+                console.error('Error al compartir: ', err);
+            }
+            } else {
+            alert('Tu navegador no soporta compartir enlaces directamente');
+            }
+        });
+    }
+    
+</script>
+

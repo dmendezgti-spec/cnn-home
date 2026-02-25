@@ -1,0 +1,39 @@
+<!--#set var="title_meta" value="$title_tag" -->
+<!--#if expr="$title_seo_tag=" -->
+    <!--#set var="title_meta" value="$title_site_aux" -->
+<!--#endif -->
+
+<!--#set var="description_meta" value="$description_seo_tag" -->
+<!--#if expr="$description_seo_tag=" -->
+    <!--#set var="description_meta" value="$description_tag" -->
+<!--#endif -->
+<!--#if expr="$description_tag=" -->
+    <!--#set var="description_meta" value="$description_site" -->
+<!--#endif -->
+
+<title><!--#echo encoding='none' var='title_meta' default='' --></title>
+<meta name="description" content="<!--#echo encoding='none' var='description_meta' default='' -->">
+<meta name="author" content='<!--#echo encoding="none" var="name_site" default="" -->' >
+<meta name="robots" content="index,follow">
+<!--<meta http-equiv="refresh" content="420">-->
+
+<!-- CARDS FACEBOOK -->
+<meta property="fb:app_id" content="<!--#echo encoding='none' var='fb_app_id' default='' -->" />
+<meta property="og:locale" content="es_LA" />
+<meta property="article:author" content="<!--#echo encoding='url' var='fb_page_url' default='' -->" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="<!--#echo encoding='url' var='imagen_tag' default='' -->" />
+<meta property="fb:pages" content="<!--#echo encoding='none' var='fb_page_id' default='' -->" />
+<meta property="og:image:width" content="<!--#echo encoding='url' var='imagen_tag_width' default='' -->" />
+<meta property="og:image:height" content="<!--#echo encoding='url' var='imagen_tag_height' default='' -->" />
+<meta property="og:title" content="<!--#echo encoding='none' var='title_meta' default='' -->" />
+<meta property="og:description" content="<!--#echo encoding='none' var='description_meta' default='' -->" />
+<meta property="og:url" content='<!--#echo encoding="url" var="domain" default="" -->' />
+<meta property="og:site_name" content='<!--#echo encoding="none" var="name_site" default="" -->' />
+<!-- CARDS TWITTER -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:description" content="<!--#echo encoding='none' var='description_meta' default='' -->"/>
+<meta name="twitter:title" content="<!--#echo encoding='none' var='title_meta' default='' -->"/>
+<meta name="twitter:site" content="<!--#echo encoding='url' var='tw_page_user' default='' -->"/>
+<meta name="twitter:image:src" content="<!--#echo encoding='url' var='imagen_tag' default='' -->"/>
+<meta name="twitter:creator" content="<!--#echo encoding='none' var='tw_page_user' default='' -->"/>

@@ -1,0 +1,112 @@
+<!--#set var="is_portada_page" value="1" -->
+<!--#set var="page_portada_program_name" value="{{rtb_program_name}}" -->
+<!--#set var="page_portada_name" value="{{rtb_category_name}}" -->
+<!--#set var="page_portada_slug" value="{{rtb_category_slug}}" -->
+<!--#set var="page_portada_url" value="{{rtb_category_url}}" -->
+<!--#set var="page_portada_description" value="{{rtb_category_description}}" -->
+
+<!--#set var="data_between_category_ld_json" value='{{data_between_category_ld_json}}' -->
+<!--#set var="title_seo_category" value="{{rtb_category_title_seo}}" -->
+<!--#set var="description_seo_category" value="{{rtb_category_description_seo}}" -->
+<!--#set var="image_category" value="{{rtb_category_image}}" -->
+<!--#set var="image_category_height" value="{{rtb_category_image_height}}" -->
+<!--#set var="image_category_width" value="{{rtb_category_image_width}}" -->
+
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+
+<main class="js-link-static | main | u-bg-lighten | mobile:padding-block-end-32 desktop:padding-block-end-64">
+  <div class="main__container banner-container | u-container">
+    <div class="banner-container__item banner-container__item--space-top banner-container__item--left">
+      <div class="u-the-banner">
+        <div
+          class="rtb_slot" 
+          data-adunit="Lateral_Left"
+          data-slot="/267164699/latina/Lateral_Left"
+          data-section="<!--#echo encoding='none' var='page_portada_slug' default='' -->"
+          data-tipo="portada"
+          data-refresh="true"
+          data-dimensions="[[120, 600],[160, 600]]"
+          data-sizemapping="mappinglateral"
+        ></div>
+      </div>
+    </div>
+
+    <div class="banner-container__item banner-container__item--space-top banner-container__item--right">
+      <div class="u-the-banner">
+        <div
+          class="rtb_slot" 
+          data-adunit="Lateral_Right"
+          data-slot="/267164699/latina/Lateral_Right"
+          data-section="<!--#echo encoding='none' var='page_portada_slug' default='' -->"
+          data-tipo="portada"
+          data-refresh="true"
+          data-dimensions="[[120, 600],[160, 600]]"
+          data-sizemapping="mappinglateral"
+        ></div>
+      </div>
+    </div>
+
+    <div class="main-program-hero | u-full-width" {{rtb_category_style}}>
+      <figure class="main-program-hero__container | u-container">
+        <img src="{{rtb_category_image}}" alt="{title}" class="main-program-hero__image" />
+
+        <figcaption class="main-program-hero__caption">
+          <h1 class="main-program-hero__title | u-text-uppercase u-fw-900">
+            <!--#if expr="$page_portada_program_name = /{{/" -->
+              {{rtb_category_name}}
+            <!--#else -->
+              {{rtb_program_name}}
+            <!--#endif -->
+          </h1>
+
+          <p class="main-program-hero__text | all:margin-block-start-8">
+            {{rtb_category_horario}}
+          </p>
+        </figcaption>
+      </figure>
+
+      <div class="main-program-hero__menu main-program-hero-menu | u-text-uppercase" {{rtb_category_style}}>
+        <div class="main-program-hero-menu__container | u-container">
+          {{rtb_category_menu}}
+        </div>
+      </div>
+    </div>
+
+    {{rtb_category_data}}
+
+    <div class="u-the-banner | u-hide-in-mobile | all:margin-block-start-24">
+      <div
+        class="rtb_slot" 
+        data-adunit="Top2"
+        data-slot="/267164699/latina/Top2"
+        data-section="<!--#echo encoding='none' var='page_portada_slug' default='' -->"
+        data-tipo="portada"
+        data-refresh="true"
+        data-dimensions="[[300, 100],[300, 50],[320, 100],[728, 90],[970, 90],[960, 250]]"
+        data-sizemapping="mappingtop"
+      ></div>
+    </div>
+  </div>
+</main>
+
+<script id="segmentation_js_vars">
+
+  var global_section          = '<!--#echo encoding="none" var="page_portada_slug" default="" -->';
+  var global_device           = "desktop";
+
+  var global_post_id = '';
+
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->
+
+<script>
+  var selector = document.getElementById('selector-temporada');
+  if (selector) {
+    selector.addEventListener('change', function() {
+      var selectedValue = this.value;
+      window.location.href = selectedValue;
+    });
+  }
+</script>

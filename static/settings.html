@@ -1,0 +1,161 @@
+<!--#set var='development' value='0' -->
+<!--#set var='language' value='es-CL' -->
+<!--#set var='path_relative_templates' value='/_templates' -->
+<!--#set var='path_relative_global_templates' value='/_templates/globals/html' -->
+<!--#set var='path_relative_global_img' value='/_templates/globals/img' -->
+<!--#set var='version_scripts' value='1.1.0' -->
+<!--#set var='name_site' value='Pagina Template DPS' -->
+<!--#set var='description_site' value='Un Template para los nuevos proyectos de DPS' -->
+<!--#set var='keywords_site' value='Template DPS' -->
+<!--#set var='author_site' value='Digitalproserver' -->
+<!--#set var='domain' value='${scheme}://cnn.test' -->
+<!--#set var='domain_image' value='${scheme}://media-cnn.dpsgo.com/cnn' -->
+<!--#set var='domain_search' value='${scheme}://front-cnn.dpsgo.com' -->
+<!--#set var='image_placeholder' value='${scheme}://front-cnn.dpsgo.com/_templates/globals/img/placeholder.png' -->
+<!--#set var='image_logo' value='${scheme}://front-cnn.dpsgo.com/_templates/globals/img/logo.jpg' -->
+<!--#set var='fb_page_url' value='https://www.facebook.com/template.test/' -->
+<!--#set var='x_page_url' value='https://x.com/template.test' -->
+<!--#set var='x_page_user' value='@template.test' -->
+<!--#set var='in_page_url' value='https://www.instagram.com/template.test/' -->
+<!--#set var='yt_page_url' value='https://www.youtube.com/@template.test' -->
+<!--#set var='tk_page_url' value='https://www.tiktok.com/@template.test?lang=es' -->
+<!--#set var='gg_news_page_url' value='' -->
+<!--#set var='analytics' value='G-TFCNNMQNYN' -->
+<!--#set var='tag_manager' value='GTM-K2XXQK9D' -->
+<!--#set var='fb_app_id' value='' -->
+<!--#set var='fb_page_id' value='' -->
+<!--#set var='rudo_video_url' value='//rudo.video' -->
+<!--#set var='url_post' value='${domain}${segment_url}' -->
+<!--#set var='name_site_sharing' value='Template DPS' -->
+<!--#set var='global_url_ajax' value='${scheme}://front-cnn.dpsgo.com/_includes/ajax/ajax.php' -->
+<!--#set var='title_site' value='Template DPS' -->
+<!--#set var='app_url_apple' value='' -->
+<!--#set var='app_url_android' value='' -->
+<!--#set var='consent_mode' value='0' -->
+<!--#if expr="$user_agent_client=/iPhone/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/iPod/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Android/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Symbian/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Blackberry/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Opera Mini/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Opera Mobi/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/webOS/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Fennec/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/WindowsCE/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/IEMobile/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#elif expr="$user_agent_client=/Googlebot-Mobile/" -->
+
+  <!--#set var="view_desktop" value="0" -->
+
+<!--#else -->
+
+  <!--#set var="view_desktop" value="1" -->
+
+<!--#endif -->
+
+
+
+<!--#if expr="$query_vars = /show_mobile=1/" -->
+
+    <!--#set var="view_desktop" value="0" -->
+
+<!--#endif -->
+
+
+
+<!--#if expr="$view_desktop = /0/" -->
+
+    <!--#set var="path_relative_templates" value='${path_relative_templates}/mobile'-->
+
+  	<!--#set var="path_relative_global_templates" value='${path_relative_global_templates}/mobile'-->
+
+<!--#else -->
+
+  <!--#set var="path_relative_templates" value='${path_relative_templates}/desktop'-->
+
+ 	<!--#set var="path_relative_global_templates" value='${path_relative_global_templates}/desktop'-->
+
+<!--#endif -->
+
+
+
+<!--#set var="show_amp" value="" -->
+
+<!--#if expr="$query_vars = /amp=1/" -->
+
+    <!--#set var="show_amp" value="1" -->
+
+<!--#endif -->
+
+
+
+<!--#if expr="$show_amp = 1" -->
+
+  <!--#set var="url_redirect" value="2" -->
+
+  <!--#include virtual='${path_relative_templates}/content_amp.html' -->
+
+<!--#endif -->
+
+
+
+<!--#if expr="$post_type = page" -->
+
+  <!--#set var="url_redirect" value="2" -->
+
+  <!--#include virtual='${path_relative_templates}/page.html' -->
+
+<!--#endif -->
+
+
+
+
+
+<!--#if expr="$url_redirect = 1" -->
+
+	<!--#include virtual='redirect.html' -->
+
+<!--#elif expr="$url_redirect = 0" -->
+
+    <!--#include virtual='${path_relative_templates}/content.html' -->
+
+<!--#elif expr="$error_page = 1" -->
+
+    <!--#include virtual='${path_relative_templates}/content_error.html' -->
+
+<!--#else -->
+
+<!--#endif -->

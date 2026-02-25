@@ -1,0 +1,155 @@
+    <!--#if expr="$REQUEST_URI = /(.+)\?${query_vars}/" -->
+      <!--#set var='request_without_args' value='${1}' -->
+    <!--#else -->
+      <!--#set var='request_without_args' value='$REQUEST_URI' -->
+    <!--# endif -->
+
+    <!--#set var="title_site_aux" value="${name_site}" -->
+    <!--#set var="canonical_url" value="${domain}" -->
+    <!--#if expr="$is_portada_page" -->
+        <!--#set var="title_site_aux" value="${page_portada_name}" -->
+        <!--#set var="canonical_url" value="${domain}$request_without_args" -->
+    <!--#elif expr="$is_page_programa" -->
+        <!--#set var="title_site_aux" value="${page_portada_name}" -->
+        <!--#set var="canonical_url" value="${domain}$request_without_args" -->
+    <!--#elif expr="$is_home" -->
+        <!--#set var="title_site_aux" value="${name_site}" -->
+        <!--#set var="canonical_url" value="${domain}$request_without_args" -->
+    <!--#elif expr="$post_title" -->
+        <!--#set var="title_site_aux" value="${post_title}" -->
+        <!--#set var="canonical_url" value="${url_post}" -->
+    <!--#elif expr="$is_search_page" -->
+        <!-- pruebasearch -->
+        <!--#set var="title_site_aux" value="${title_search}" -->
+        <!--#set var="canonical_url" value="${domain}$search_canonical" -->
+    <!--#endif -->
+
+    <!--#if expr="$is_tag_search_page" -->
+      <!--#set var="title_site_aux" value="${title_tag}" -->
+    <!--#endif -->
+
+    <!--#set var="description_meta" value="${post_excerpt}" -->
+    <!--#if expr="$post_excerpt_auto" -->
+        <!--#set var="description_meta" value="${post_excerpt_auto}" -->
+    <!--#endif -->
+
+
+    <!--#set var="title_meta_seo" value="${post_title}" -->
+    <!--#if expr="$titulo_seo" -->
+        <!--#set var="title_meta_seo" value="${titulo_seo}" -->
+    <!--#endif -->
+
+    <!--#set var="description_meta_seo" value="${description_meta}" -->
+    <!--#if expr="$descripcion_seo" -->
+        <!--#set var="description_meta_seo" value="${descripcion_seo}" -->
+    <!--#endif -->
+
+
+    <!--#set var="imagen_meta" value="${image_logo}" -->
+    <!--#if expr="$post_image" -->
+        <!--#set var="imagen_meta" value="${domain_image}${post_image}" -->
+    <!--#endif -->
+    <!--#if expr="$_image_rudo_post_video" -->
+        <!--#set var="imagen_meta" value="${_image_rudo_post_video}" -->
+    <!--#endif -->
+
+    <!-- # set var="robot_content" value="index,follow,max-image-preview:large" -->
+    <!--#set var="robot_content" value="noindex, nofollow" -->
+
+    <!--#if expr="$post_title" -->
+
+        <title><!--#echo encoding='none' var='title_meta_seo' default='' --></title>
+        <meta name="keywords" content='<!--#echo encoding="none" var="post_keywords" default="" -->' />
+        <meta name="description" content='<!--#echo encoding="none" var="description_meta_seo" default="" -->'>
+        <meta name="author" content='<!--#echo encoding="none" var="author_site" default="" -->' >
+        <meta name="robots" content="<!--#echo encoding='none' var='robot_content' default='' -->">
+
+        <!-- CARDS FACEBOOK -->
+        <meta property="fb:app_id" content="<!--#echo encoding='none' var='fb_app_id' default='' -->" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="article:author" content="<!--#echo encoding='url' var='fb_page_url' default='' -->" />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="<!--#echo encoding='url' var='imagen_meta' default='' -->" />
+        <meta property="fb:pages" content="<!--#echo encoding='none' var='fb_page_id' default='' -->" />
+        <meta property="og:image:width" content="740" />
+        <meta property="og:image:height" content="430" />
+        <meta property="og:title" content='<!--#echo encoding="none" var="title_meta_seo" default="" -->' />
+        <meta property="og:description" content='<!--#echo encoding="none" var="description_meta_seo" default="" -->' />
+        <meta property="og:url" content='<!--#echo encoding="url" var="url_post" default="" -->' />
+        <meta property="og:site_name" content='<!--#echo encoding="none" var="name_site" default="" -->' />
+        <!-- CARDS TWITTER -->
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:description" content='<!--#echo encoding="none" var="description_meta_seo" default="" -->'/>
+        <meta name="twitter:title" content='<!--#echo encoding="none" var="title_meta_seo" default="" -->'/>
+        <meta name="twitter:site" content="<!--#echo encoding='url' var='tw_page_user' default='' -->"/>
+        <meta name="twitter:image:src" content="<!--#echo encoding='url' var='imagen_meta' default='' -->"/>
+        <meta name="twitter:creator" content="<!--#echo encoding='none' var='tw_page_user' default='' -->"/>
+
+    <!--#elif expr="$is_portada_page" -->
+      <!--#include file="${path_relative_global_templates}/parts/meta_portadas.html" -->
+    <!--#elif expr="$is_tag_search_page" -->
+      <!--#include file="${path_relative_global_templates}/parts/meta_tags.html" -->
+    <!--#else -->
+
+        <title><!--#echo encoding='none' var='title_site_aux' default='' --></title>
+        <meta name="description" content="<!--#echo encoding='none' var='description_site' default='' -->">
+        <meta name="author" content='<!--#echo encoding="none" var="author_site" default="" -->' >
+        <meta name="robots" content="<!--#echo encoding='none' var='robot_content' default='' -->">
+        <!--<meta http-equiv="refresh" content="420">-->
+
+        <!-- CARDS FACEBOOK -->
+        <meta property="fb:app_id" content="<!--#echo encoding='none' var='fb_app_id' default='' -->" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="article:author" content="<!--#echo encoding='url' var='fb_page_url' default='' -->" />
+        <meta property="og:type" content="article" />
+        <meta property="og:image" content="<!--#echo encoding='url' var='imagen_meta' default='' -->" />
+        <meta property="fb:pages" content="<!--#echo encoding='none' var='fb_page_id' default='' -->" />
+        <meta property="og:image:width" content="740" />
+        <meta property="og:image:height" content="430" />
+        <meta property="og:title" content="<!--#echo encoding='none' var='title_site_aux' default='' -->" />
+        <meta property="og:description" content="<!--#echo encoding='none' var='description_site' default='' -->" />
+        <meta property="og:url" content='<!--#echo encoding="url" var="domain" default="" -->' />
+        <meta property="og:site_name" content='<!--#echo encoding="none" var="name_site" default="" -->' />
+        <!-- CARDS TWITTER -->
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:description" content="<!--#echo encoding='none' var='description_site' default='' -->"/>
+        <meta name="twitter:title" content="<!--#echo encoding='none' var='title_site_aux' default='' -->"/>
+        <meta name="twitter:site" content="<!--#echo encoding='url' var='tw_page_user' default='' -->"/>
+        <meta name="twitter:image:src" content="<!--#echo encoding='url' var='imagen_meta' default='' -->"/>
+        <meta name="twitter:creator" content="<!--#echo encoding='none' var='tw_page_user' default='' -->"/>
+
+    <!--#endif -->
+
+    <!--#if expr="$show_note_amp" -->
+        <link rel="amphtml" href="<!--#echo encoding='url' var='url_post' default='' -->?amp=1">
+    <!--#endif -->
+
+    <!--#if expr="$post_title" -->
+        <link rel="canonical" href="<!--#echo encoding='url' var='url_post' default='' -->" />
+    <!--#elif expr="$canonical_url" -->
+        <link rel="canonical" href='<!--#echo encoding="none" var="canonical_url" default="" -->' >
+    <!--#endif -->
+
+    <!--#if expr="$search_page_next" -->
+    <link rel="next" href="<!--#echo encoding='url' var='search_page_next' default='' -->" />
+    <!--#endif -->
+    <!--#if expr="$search_page_prev" -->
+    <link rel="prev" href="<!--#echo encoding='url' var='search_page_prev' default='' -->" />
+    <!--#endif -->
+
+    <!-- <link rel="manifest" href='/manifest/manifest.json'> -->
+    <meta name="msapplication-TileColor" content="">
+    <meta name="theme-color" content="#ffffff">
+
+    <!--#if expr="$is_home" -->
+        <!--category-->
+    <!--#elif expr="$is_single_page" -->
+        <!--single-->
+        <link rel="amphtml" href="<!--#echo encoding='url' var='url_post' default='' -->amp/">
+    <!--#elif expr="$is_page" -->
+        <!--page-->
+    <!--#elif expr="$is_search_page" -->
+        <!--buscador-->
+    <!--#else -->
+        <!--home-->
+    <!--#endif -->

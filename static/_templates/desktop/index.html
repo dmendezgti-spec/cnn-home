@@ -1,0 +1,28 @@
+
+<!--#set var="ads_section" value="home_page" -->
+<!--#set var="is_home_page" value="1" -->
+<!--#set var="is_home" value="1" --> 
+
+<!--#include virtual="${path_relative_global_templates}/common_header.html" wait="yes" -->
+
+
+<main class="main">
+  <div class="main__container | u-container">
+
+      <!--#include file="${path_relative_templates}/sections/generated/menus/bottom_menu.html" -->
+
+      <!-- # include virtual="${path_relative_templates}/sections/generated/home/signals.html" -->
+
+      {{html_content}}
+      
+  </div>
+</main>
+
+<script id="segmentation_js_vars">
+  var global_section          = 'home';
+  var global_device           = "desktop";
+  var global_in_single        = false;
+  var global_post_id = '';
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

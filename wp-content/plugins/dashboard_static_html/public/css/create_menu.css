@@ -1,0 +1,47 @@
+.form-field{
+	width: 100%;
+	position: relative;
+	margin-top: 5px;
+}
+.form-field input{
+	width: 40% !important;
+	display: inline-block;
+}
+
+.form-field textarea{
+	width: 80% !important;
+	display: inline-block;
+}
+input.has-error{
+	border: 1px solid #b50f0f !important;
+}
+.icon_cargando{
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+.icon_cargando label{
+	display: block;
+	margin-top: 4px;
+	color: #b50f0f;
+}
+.icon_cargando .rtb_js_loading{
+	text-align: center;
+}
+
+.text_decoration_none{
+	text-decoration: none;
+}
+
+.text-danger{
+	color: #e64444;
+}
+.text-info{
+	color: #0dcaea;
+}
+
+
+.css_box_submenu{
+	padding-left: 40px;
+	padding-top: 5px; 
+	width: 90%;
+}

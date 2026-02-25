@@ -1,0 +1,786 @@
+<!--#set var='post_fecha_update_raw_aux' value='${post_fecha_raw}' -->
+<!--#if expr="$post_fecha_update_raw" -->
+  <!--#set var='post_fecha_update_raw_aux' value='${post_fecha_update_raw}' -->
+<!--#endif-->
+
+<!--#set var='post_keywords_sep_aux' value='' -->
+<!--#set var='post_keywords_aux' value='' -->
+<!--#if expr="$category_url_name" -->
+  <!--#set var='post_keywords_aux' value='${category_url_name}' -->
+  <!--#set var='post_keywords_sep_aux' value=',' -->
+<!--#endif-->
+<!--#if expr="$post_short_title" -->
+  <!--#set var='post_keywords_aux' value='${post_keywords_aux}${post_keywords_sep_aux}${post_short_title}' -->
+  <!--#set var='post_keywords_sep_aux' value=',' -->
+<!--#endif-->
+<!--#if expr="$post_keywords" -->
+  <!--#set var='post_keywords_aux' value='${post_keywords_aux}${post_keywords_sep_aux}${post_keywords}' -->
+  <!--#set var='post_keywords_sep_aux' value=',' -->
+<!--#endif-->
+
+
+<!--#if expr="$titulo_seo" -->
+    <!--#set var="headline_single" value="${titulo_seo}" -->
+    <!--#set var="alternativeHeadline_single" value="${post_title}" -->
+<!--#else -->
+		<!--#set var="headline_single" value="${post_title}" -->
+    <!--#set var="alternativeHeadline_single" value="" -->    
+<!--#endif -->
+
+<!--#if expr="$title_seo_category" -->
+    <!--#set var="headline_category" value="${title_seo_category}" -->
+    <!--#set var="alternativeHeadline_category" value="${page_portada_name}" -->
+<!--#else -->
+		<!--#set var="headline_category" value="${page_portada_name}" -->
+    <!--#set var="alternativeHeadline_category" value="" -->    
+<!--#endif -->
+
+<!--#set var="description_category" value="${page_portada_description}" -->
+<!--#if expr="$description_seo_category" -->
+    <!--#set var="description_category" value="${description_seo_category}" -->
+<!--#endif -->
+
+
+<!--#if expr="$title_seo_tag" -->
+    <!--#set var="headline_tag" value="${title_seo_tag}" -->
+    <!--#set var="alternativeHeadline_tag" value="${title_tag}" -->
+<!--#else -->
+		<!--#set var="headline_tag" value="${title_tag}" -->
+    <!--#set var="alternativeHeadline_tag" value="" -->    
+<!--#endif -->
+
+<!--#set var="description_tag" value="${description_tag}" -->
+<!--#if expr="$description_seo_tag" -->
+    <!--#set var="description_tag" value="${description_seo_tag}" -->
+<!--#endif -->
+
+<!--#if expr="$medium" -->
+  <!--#set var="image_post_datos" value="${domain_image}${large}" -->
+<!--#else -->  
+  <!--#set var="image_post_datos" value="${image_placeholder}" -->
+<!--#endif -->
+
+<!--#if expr="$thumbnail" -->
+  <!--#set var="thumbnailUrl" value="${domain_image}${thumbnail}" -->
+<!--#else -->  
+  <!--#set var="thumbnailUrl" value="${image_placeholder}" -->
+<!--#endif -->
+
+<!--#set var="width_post" value="1756" -->
+<!--#set var="height_post" value="988" -->
+<!--#if expr="$medium = /-(\d+)x(\d+)\./" -->
+    <!--#set var="width_post" value="$1" -->
+    <!--#set var="height_post" value="$2" -->
+<!--#endif -->
+
+<!--#if expr="$post_autor_slug" -->
+    <!--#set var="post_autor_url" value="${domain}/author/${post_autor_slug}/" -->
+<!--#endif -->
+
+<!--#if expr="$data_between_category_ld_json = {{data_between_category_ld_json}}" -->
+	<!--#set var="data_between_category_ld_json" value="[]" -->
+<!--#endif -->
+
+
+<!--#if expr="$is_single_page=1" -->
+
+	<script type="application/ld+json" >
+	{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "NewsArticle",
+			"@id": "<!--#echo encoding='url' var='url_post' default='' -->#article",
+			"isPartOf": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->"
+			},
+			"author": {
+				"name": "<!--#echo encoding='none' var='post_autor' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/person/<!--#echo encoding='none' var='post_autor_slug' default='' -->"
+			},
+			"headline": "<!--#echo encoding='none' var='headline_single' default='' -->",
+			"articleBody": "<!--#echo encoding='none' var='post_excerpt' default='' -->",
+			"datePublished": "<!--#echo encoding='none' var='post_fecha_raw' default='' -->",
+			"dateModified": "<!--#echo encoding='none' var='post_fecha_update_raw_aux' default='' -->",
+			"mainEntityOfPage": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->"
+			},
+			"wordCount": <!--#echo encoding='none' var='post_word_count' default='0' -->,
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->#primaryimage"
+			},
+			"thumbnailUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"keywords": "<!--#echo encoding='none' var='post_keywords_aux' default='' -->",
+			"articleSection": ["<!--#echo encoding='none' var='category_url_name' default='' -->"],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"copyrightYear": "<!--#echo encoding='none' var='post_year' default='' -->",
+			"copyrightHolder": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			}
+		},
+		{
+			"@type": "WebPage",
+			"@id": "<!--#echo encoding='url' var='url_post' default='' -->",
+			"url": "<!--#echo encoding='url' var='url_post' default='' -->",
+			"name": "<!--#echo encoding='none' var='headline_single' default='' -->",
+			"isPartOf": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website"
+			},
+			"primaryImageOfPage": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->#primaryimage"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->#primaryimage"
+			},
+			"thumbnailUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"datePublished": "<!--#echo encoding='none' var='post_fecha_raw' default='' -->",
+			"dateModified": "<!--#echo encoding='none' var='post_fecha_update_raw_aux' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_meta_seo' default='' -->",
+			"breadcrumb": {
+				"@id": "<!--#echo encoding='url' var='url_post' default='' -->#breadcrumb"
+			},
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"potentialAction": [
+				{
+				"@type": "ReadAction",
+				"target": [
+					"<!--#echo encoding='url' var='url_post' default='' -->"
+				]
+				}
+			]
+		},
+		{
+			"@type": "ImageObject",
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"@id": "<!--#echo encoding='url' var='url_post' default='' -->#primaryimage",
+			"url": "<!--#echo encoding='none' var='image_post_datos' default='' -->",
+			"contentUrl": "<!--#echo encoding='none' var='image_post_datos' default='' -->",
+			"width": <!--#echo encoding='none' var='width_post' default='1200' -->,
+			"height": <!--#echo encoding='none' var='height_post' default='800' -->,
+			"caption": "<!--#echo encoding='none' var='image_caption' default='' -->"
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "<!--#echo encoding='url' var='url_post' default='' -->#breadcrumb",
+			"itemListElement": <!--#echo encoding='none' var='item_list_element' default='[]' -->
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"name": "<!--#echo encoding='none' var='name_site' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+				"@type": "SearchAction",
+				"target": {
+					"@type": "EntryPoint",
+					"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+				},
+				"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		},
+		{
+			"@type": "Person",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/person/<!--#echo encoding='none' var='post_autor_slug' default='' -->",
+			"name": "<!--#echo encoding='none' var='post_autor' default='' -->",
+			"image": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/person/image/",
+				"url": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+				"caption": "<!--#echo encoding='none' var='post_autor' default='' -->"
+			},
+			"description": "<!--#echo encoding='none' var='post_autor_desc' default='' -->",
+			"sameAs": [
+				"<!--#echo encoding='none' var='post_autor_fb' default='' -->"
+			],
+			"url": "<!--#echo encoding='none' var='post_autor_url' default='' -->"
+		}
+	]
+	}
+	</script>
+
+<!--#elif expr="$is_portada_page=1" -->
+
+	<script type="application/ld+json">
+	  {
+	  "@context": "https://schema.org",
+	  "@graph": [
+		{
+			"@type": "CollectionPage",
+			"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->",
+			"name": "<!--#echo encoding='none' var='headline_category' default='' -->",
+			"isPartOf": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website"
+			},
+			"primaryImageOfPage": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->#primaryimage"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->#primaryimage"
+			},
+			"thumbnailUrl": "<!--#echo encoding='none' var='image_category' default='' -->",
+			"breadcrumb": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->#breadcrumb"
+			},
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "ImageObject",
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->#primaryimage",
+			"url": "<!--#echo encoding='none' var='image_category' default='' -->",
+			"contentUrl": "<!--#echo encoding='none' var='image_category' default='' -->",
+			"width": <!--#echo encoding='none' var='image_category_width' default='' -->,
+			"height": <!--#echo encoding='none' var='image_category_height' default='' -->,
+			"caption": "<!--#echo encoding='none' var='description_seo_category' default='' -->"
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='page_portada_url' default='' -->#breadcrumb",
+			"itemListElement": <!--#echo encoding='none' var='data_between_category_ld_json' default='' -->
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site_sharing' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		}
+	  ]
+	  }
+    </script>
+
+<!--#elif expr="$search_page_autor" -->
+
+	<script type="application/ld+json" >
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+		{
+			"@type": "ProfilePage",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/",
+			"name": "<!--#echo encoding='none' var='post_autor' default='' --> | El Dínamo",
+			"isPartOf": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website"
+			},
+			"primaryImageOfPage": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/#primaryimage"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/#primaryimage"
+			},
+			"thumbnailUrl": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+			"breadcrumb": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/#breadcrumb"
+			},
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"potentialAction": [
+				{
+					"@type": "ReadAction",
+					"target": [
+						"<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/"
+					]
+				}
+			]
+		},
+		{
+			"@type": "ImageObject",
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/#primaryimage",
+			"url": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+			"contentUrl": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+			"width": 300,
+			"height": 300,
+			"caption": "<!--#echo encoding='none' var='post_autor' default='' -->"
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/#breadcrumb",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Portada",
+					"item": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "<!--#echo encoding='none' var='post_autor' default='' -->"
+				}
+			]
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site_sharing' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		},
+		{
+			"@type": "Person",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#/schema/person/<!--#echo encoding='none' var='post_autor_slug' default='' -->",
+			"name": "<!--#echo encoding='none' var='post_autor' default='' -->",
+			"image": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/person/image/",
+				"url": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='post_autor_avatar' default='' -->",
+				"caption": "<!--#echo encoding='none' var='post_autor' default='' -->"
+			},
+			"description": "<!--#echo encoding='none' var='post_autor_desc' default='' -->",
+			"sameAs": [
+				"<!--#echo encoding='none' var='post_autor_fb' default='' -->"
+			],
+			"url": "<!--#echo encoding='none' var='post_autor_url' default='' -->",
+			"mainEntityOfPage": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/<!--#echo encoding='none' var='ProfilePage' default='' -->/<!--#echo encoding='none' var='post_autor_slug' default='' -->/"
+			}
+		}
+		]
+	}
+	</script>
+
+<!--#elif expr="$search_page_tag_slug" -->
+
+	<script type="application/ld+json">
+	  {
+	  "@context": "https://schema.org",
+	  "@graph": [		
+		{
+			"@type": "CollectionPage",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->",
+			"name": "<!--#echo encoding='none' var='title_search' default='' --> - El Dínamo",
+			"isPartOf": { "@id": "<!--#echo encoding='none' var='domain' default='' -->/#website" },
+			"primaryImageOfPage": { "@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->/#primaryimage" },
+			"image": { "@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->/#primaryimage" },
+			"thumbnailUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"breadcrumb": { "@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->/#breadcrumb" },
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "ImageObject",
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->/#primaryimage",
+			"url": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"contentUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"width": <!--#echo encoding='none' var='width_post' default='' -->,
+			"height": <!--#echo encoding='none' var='height_post' default='' -->
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/tag/<!--#echo encoding='none' var='search_page_tag_slug' default='' -->/#breadcrumb",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Portada",
+					"item": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "<!--#echo encoding='none' var='title_search' default='' -->"
+				}
+			]
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site_sharing' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		}
+	  ]
+	  }
+    </script>
+
+<!--#elif expr="$is_search_page=1" -->
+
+	<script type="application/ld+json">
+	  {
+	  "@context": "https://schema.org",
+	  "@graph": [		
+		{
+			"@type": ["CollectionPage", "SearchResultsPage"],
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/?s=<!--#echo encoding='none' var='title_search' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/?s=<!--#echo encoding='none' var='title_search' default='' -->",
+			"name": "Has buscado <!--#echo encoding='none' var='title_search' default='' --> - El Dínamo",
+			"isPartOf": { "@id": "<!--#echo encoding='none' var='domain' default='' -->/#website" },
+			"primaryImageOfPage": { "@id": "#primaryimage" },
+			"image": { "@id": "#primaryimage" },
+			"thumbnailUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"breadcrumb": { "@id": "#breadcrumb" },
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "ImageObject",
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"@id": "#primaryimage",
+			"url": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"contentUrl": "<!--#echo encoding='none' var='thumbnailUrl' default='' -->",
+			"width": <!--#echo encoding='none' var='width_post' default='' -->,
+			"height": <!--#echo encoding='none' var='height_post' default='' -->
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "#breadcrumb",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Portada",
+					"item": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/"
+				},
+				{
+					"@type": "ListItem",
+					"position": 2,
+					"name": "Has buscado por <!--#echo encoding='none' var='title_search' default='' -->"
+				}
+			]
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site_sharing' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		}
+	  ]
+	  }
+    </script>
+    
+<!--#else -->
+
+	<script type="application/ld+json">
+	  {
+	  "@context": "https://schema.org",
+	  "@graph": [
+		{
+			"@type": "WebPage",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/",
+			"name": "<!--#echo encoding='none' var='name_site' default='' -->",
+			"isPartOf": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website"
+			},
+			"about": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"datePublished": "2022-11-22T19:53:08+00:00",
+			"dateModified": "2025-04-09T04:08:34+00:00",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"breadcrumb": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/#breadcrumb"
+			},
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+			"potentialAction": [
+				{
+					"@type": "ReadAction",
+					"target": [
+						"<!--#echo encoding='none' var='domain' default='' -->/page/portada/"
+					]
+				}
+			]
+		},
+		{
+			"@type": "BreadcrumbList",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/#breadcrumb",
+			"itemListElement": [
+				{
+					"@type": "ListItem",
+					"position": 1,
+					"name": "Portada",
+					"item": "<!--#echo encoding='none' var='domain' default='' -->/page/portada/"
+				}
+			]
+		},
+		{
+			"@type": "WebSite",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#website",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->/",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"description": "<!--#echo encoding='none' var='description_site' default='' -->",
+			"publisher": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization"
+			},
+			"potentialAction": [
+				{
+					"@type": "SearchAction",
+					"target": {
+						"@type": "EntryPoint",
+						"urlTemplate": "<!--#echo encoding='none' var='domain' default='' -->/?s={search_term_string}"
+					},
+					"query-input": "required name=search_term_string"
+				}
+			],
+			"inLanguage": "<!--#echo encoding='none' var='language' default='' -->"
+		},
+		{
+			"@type": "Organization",
+			"@id": "<!--#echo encoding='none' var='domain' default='' -->/#organization",
+			"name": "<!--#echo encoding='none' var='name_site_sharing' default='' -->",
+			"url": "<!--#echo encoding='none' var='domain' default='' -->",
+			"logo": {
+				"@type": "ImageObject",
+				"inLanguage": "<!--#echo encoding='none' var='language' default='' -->",
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/",
+				"url": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"contentUrl": "<!--#echo encoding='none' var='image_logo' default='' -->",
+				"width": <!--#echo encoding='none' var='logo_width' default='800' -->,
+				"height": <!--#echo encoding='none' var='logo_height' default='800' -->,
+				"caption": "<!--#echo encoding='none' var='name_site_sharing' default='' -->"
+			},
+			"image": {
+				"@id": "<!--#echo encoding='none' var='domain' default='' -->#/schema/logo/image/"
+			},
+			"sameAs": [
+				"<!--#echo encoding='none' var='fb_page_url' default='' -->",
+				"<!--#echo encoding='none' var='x_page_url' default='' -->",
+				"<!--#echo encoding='none' var='in_page_url' default='' -->",
+				"<!--#echo encoding='none' var='yt_page_url' default='' -->",
+				"<!--#echo encoding='none' var='gg_news_page_url' default='' -->"
+			]
+		}
+	  ]
+	  }
+    </script>
+
+<!--#endif -->
+
+<!--#if expr="$key_video_destacado_yt" -->
+
+<script type="application/ld+json">
+	{
+	  "@context": "http://schema.org",
+	  "@type": "VideoObject",
+	  "name": "<!--#echo encoding='none' var='post_title' default='' -->",
+	  "description": "<!--#echo encoding='none' var='description_meta' default='' -->",
+	  "uploadDate": "<!--#echo encoding='none' var='post_fecha_raw' default='' -->",
+	  "thumbnailUrl": [
+		"<!--#echo encoding='none' var='domain_image' default='' --><!--#echo encoding='none' var='medium_large' default='' -->"
+	  ]
+	  ,"embedUrl":"https://www.youtube.com/embed/<!--#echo encoding='none' var='key_video_destacado_yt' default='' -->"
+	  
+	}
+</script>
+
+<!--#elif expr="$dps_rudo_key" -->
+
+<script type="application/ld+json">
+	{
+	  "@context": "http://schema.org",
+	  "@type": "VideoObject",
+	  "name": "<!--#echo encoding='none' var='post_title' default='' -->",
+	  "description": "<!--#echo encoding='none' var='description_meta' default='' -->",
+	  "uploadDate": "<!--#echo encoding='none' var='post_fecha_raw' default='' -->",
+	  "thumbnailUrl": [
+		"<!--#echo encoding='none' var='domain_image' default='' --><!--#echo encoding='none' var='medium_large' default='' -->"
+	  ]
+	  ,"embedUrl":"https://rudo.video/vod/<!--#echo encoding='none' var='dps_rudo_key' default='' -->"
+	  
+	}
+</script>
+
+<!--#endif -->

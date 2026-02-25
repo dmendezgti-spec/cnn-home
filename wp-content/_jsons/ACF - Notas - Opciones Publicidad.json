@@ -1,0 +1,66 @@
+[
+    {
+        "key": "group_58c15e229c544",
+        "title": "Opciones Publicidad",
+        "fields": [
+            {
+                "key": "field_5404d60ea29f6",
+                "label": "Contenido sensible",
+                "name": "contenido_sensible",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Marcar la casilla si el contenido es explícito, incluyendo desnudez, imagenes de violencia o posibles violaciones de derechos de autor de terceros.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "message": "",
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_637e2b740a6a1",
+                "label": "Desactivar toda la publicidad de esta nota",
+                "name": "no_ads",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 0,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "!=",
+                    "value": "page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "side",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]

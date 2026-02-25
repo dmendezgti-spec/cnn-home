@@ -1,0 +1,64 @@
+</div>
+
+<!-- ._is-main-bar -->
+<div class="js-container-player"></div>
+<!-- /._is-main-bar -->
+ 
+<!--#include virtual="${path_relative_global_templates}/footers/default.html" -->
+
+<!--#include virtual="${path_relative_global_templates}/parts/handlebars_templates.html" -->
+
+
+<script>
+
+    //ESTAS VARIABLES SON DE UN ARCHIVO LLAMADO STREAM.JS QUE SE LLAMA EN LOS FRONTS DE LOS SITIOS
+    //SE AGREGARON ACA DE MANERA MANUAL
+    //PARA PRODUCCION; FAVOR COMENTAR
+
+    var global_url_count           = '<!--#echo encoding="url" var="global_url_count" default="" -->';
+    var global_url_ajax            = '<!--#echo encoding="url" var="global_url_ajax" default="" -->';
+    var global_url_json_static     = '<!--#echo encoding="url" var="global_url_json_static" default="" -->';
+    var global_name_site           = '<!--#echo encoding="none" var="name_site" default="" -->';
+
+    var global_country_code        = '<!--#echo encoding="url" var="geoip2_data_country_code" default="" -->';
+    var global_consent_mode        = '<!--#echo encoding="url" var="consent_mode" default="" -->';
+    
+    var global_domain_image        = '<!--#echo encoding="url" var="domain_image" default="" -->';
+    var global_domain_search       = '<!--#echo encoding="url" var="domain_search" default="" -->';
+    var global_domain              = '<!--#echo encoding="url" var="domain" default="" -->';
+    var global_placeholder         = '<!--#echo encoding="url" var="image_placeholder" default="" -->';
+    var global_rudo_url            = '<!--#echo encoding="url" var="rudo_video_url" default="" -->';
+    var global_domain_resources    = '<!--#echo encoding="url" var="pauta_resources_url" default="" -->';
+
+
+    var global_dev_scroll = false;
+    var _data_server = true;
+
+</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.4/swiper-bundle.min.js"></script> -->
+
+<!--#if expr="$is_single_page" -->
+<script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/libs/handlebars.min-v4.7.6.js"></script>
+<!--#endif -->
+
+<!-- <script src='<!--#echo encoding="none" var="path_relative_templates" default="" -->/includes/js/post_change.js?v=1.2'></script> -->
+<!-- <script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/realtime.js"></script> -->
+<!-- <script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/publicity.js"></script> -->
+<script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/functionalities.js?v=<!--#echo encoding='none' var='version_scripts' default='' -->"></script>
+
+<!--#if expr="$concurso" -->
+<script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/dist/jquery.rut.js"></script>
+<script src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/js/consurso.js"></script>
+<!--#endif -->
+
+<!--#include virtual="${path_relative_global_templates}/parts/footer_js_vars.html" -->
+
+<!--#if expr="$consent_mode = 1" -->
+    <!--#include virtual="${path_relative_global_templates}/parts/consent_mode.html" -->
+<!--#endif -->
+
+
+</body>
+</html>

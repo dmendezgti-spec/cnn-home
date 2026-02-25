@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AGREGAR POSTS</title>
+    <style media="screen">
+      body {
+        font-family: sans-serif;
+        font-size: 14px;
+        padding: 0 20px;
+      }
+      #dsh_input_filter {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 3px;
+        -webkit-appearance: none;
+        border: 1px solid #eee;
+        min-width: 50%;
+      }
+      #dsh_list_posts {
+        max-height: 445px;
+        overflow: auto;
+        list-style-type: none;
+        text-align: left;
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 3px;
+      }
+
+      
+      .btn-add-posts {
+        margin: 10px auto;
+        display: block;
+        -webkit-appearance: none;
+        background: #e83e8c;
+        color: #fff;
+        border: 0;
+        font-size: 14px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      .right-content{
+          float: right;
+      }
+      
+      #dsh_list_posts li:nth-of-type(2n) {
+        background: #eceaea;
+      }
+      #dsh_list_posts li:hover {
+        background: #e83e8c !important;
+        color: #fff;
+        border-radius: 5px;
+      }
+
+      #dsh_list_posts li.checked{
+        background: #e83e8c !important;
+        color: #fff;
+        border-radius: 5px;
+      }
+
+      .css-item-post{
+          position: relative; 
+          width: 100%; 
+          /*height: 50px; */
+          display: inline-flex;
+          line-height: 1.4;
+          cursor: pointer;
+      }
+
+
+      .css-item-post__content_img img{
+          height: 100px;
+          width: auto;
+          padding: 5px;
+      }
+      .css-item-post__content_text{
+          padding: 5px;
+      }
+    </style>
+</head>
+<body>
+
+    <p>
+        <span class="">Buscar</span>
+        <input type="text" id="dsh_input_filter" placeholder="Filtrar posts"/>
+    </p>
+    <p>
+        <div class="css-item-post">
+            <div style="width: 50%; padding: 10px;">
+                <span class="dsh_list_posts-mention">Listado</span>
+            </div>
+            <div style="width: 50%;">
+                <button class="btn-add-posts right-content" >Agregar al post</button>
+            </div>
+        </div>
+    </p>
+    <ul id="dsh_list_posts">
+
+    </ul>
+
+
+    <script>
+        
+        // VARIABLES
+        var args        = top.tinymce.activeEditor.windowManager.getParams();
+        var $           = args.jQuery;
+        var context     = document.getElementsByTagName("body")[0];
+        var ajaxurl     = args.ajaxurl;
+        var flat_search = false;
+        var ids_record  = [];
+
+        // CARGA LOS ITEMS EN EL DOM
+        function htmlRenderContent(posts){
+          var options = "";
+          for (var i = 0; i < posts.length; i++) {
+            var post = posts[i];
+            var img = '';
+            if(post.thumb!='')
+                img = '<div class="css-item-post__content_img" style="width: 30%;">'+post.thumb+'</div>';
+            options += '<li data-value="'+post.id+'" class="css-item-post"><div class="css-item-post__content_text" style="width: 70%;">'+post.title+'<p>'+post.date+'</p></div>'+img+'</li>';
+          }
+          $("#dsh_list_posts", context).html(options);
+
+          // VERIFICAMOS SI HAY POSTS SELECCIONADOS PREVIAMENTE
+          updateRecordLi();
+        }
+
+        // ENVIA LA PETICION AJAX PARA BUSCAR LOS POSTS
+        function getPosts(data) {
+            if(typeof data=='object')
+              data.action = 'dps_related_post_table_list';
+            else
+              var data = {'action':'dps_related_post_table_list'};
+
+            if(flat_search==true) return false;
+
+            $.ajax({
+                type: 'POST',
+                url: ajaxurl,
+                data: data,
+                dataType: 'json',
+                beforeSend : function(){
+                    flat_search = true;
+                },
+                success : function(data){
+                    flat_search = false;
+                    if( typeof data=='object' && typeof data.posts=='object' ){
+                        htmlRenderContent(data.posts);
+                    }
+                },
+                error : function(){
+                    flat_search = false;
+                }
+            });
+        }
+
+        //BUSCA Y ELIMINA DEL ARRAY GLOBAL
+        function deleteIdPostRecord(check_value){
+            if(typeof ids_record!='undefined' && typeof ids_record=='object' ){
+                if( ids_record.length>0 ){
+                    var find_value = ids_record.indexOf(check_value);
+                    if( find_value>=0 ){
+                        ids_record.splice(find_value, 1);
+                    }
+                }
+            }
+        }
+
+        // FUNCION PARA CHECKEAR NUEVAMENTE LOS ITEMS AL RECARGAR EL LISTADO
+        function updateRecordLi(){
+            $("#dsh_list_posts li", context).each(function(i, item){
+                for (var j = 0; j < ids_record.length; j++) {
+                    var id = ids_record[j];
+                    if( $(item).data('value')==id )
+                      $(item).addClass('checked');
+                }
+            });
+        }
+
+        $(document).ready(function () {
+
+            // CARGAMOS LOS POSTS
+            getPosts();
+
+            // AL BUSCAR
+            $("#dsh_input_filter", context).on('keyup', function (){
+                var self   = this;
+                var search = self.value.toLowerCase();
+
+                getPosts({search:search});
+                
+            });
+
+            // AL PRESIONAR BOTON PARA AGREGAR POST AL CONTENIDO
+            $('.btn-add-posts', context).on('click', function(e) {
+                e.preventDefault();
+                var ids        = ids_record;
+                var ids_string = '';
+                if( ids.length>0 ){
+                    ids_string = ids.join(',');
+                    var content = '[dps_related_post ids="' +ids_string+'"]';
+                    top.tinymce.activeEditor.execCommand('mceInsertContent', false, content);
+                    top.tinymce.activeEditor.windowManager.close();
+                }
+                else{
+                    alert('Seleccione al menos un posts');
+                }
+            });
+
+            // AL SELECCIONAR/DESELECCIONAR UNA OPCION
+            $(document).on('click', '#dsh_list_posts li', function() {
+                if( $(this).hasClass('checked') ){
+                    $(this).removeClass('checked');
+                    deleteIdPostRecord( $(this).data('value') );
+                }
+                else{
+                    $(this).addClass('checked');
+                    ids_record.push( $(this).data('value') );
+                }
+            });
+        });
+        
+    </script>
+</body>
+</html>

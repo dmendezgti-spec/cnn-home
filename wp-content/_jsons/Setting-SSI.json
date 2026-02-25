@@ -1,0 +1,141 @@
+{
+    "vars": [
+        {
+            "name": "development",
+            "value": "0"
+        },
+        {
+            "name": "language",
+            "value": "es-CL"
+        },
+        {
+            "name": "path_relative_templates",
+            "value": "\/_templates"
+        },
+        {
+            "name": "path_relative_global_templates",
+            "value": "\/_templates\/globals\/html"
+        },
+        {
+            "name": "path_relative_global_img",
+            "value": "\/_templates\/globals\/img"
+        },
+        {
+            "name": "version_scripts",
+            "value": "1.1.0"
+        },
+        {
+            "name": "name_site",
+            "value": "Pagina Template DPS"
+        },
+        {
+            "name": "description_site",
+            "value": "Un Template para los nuevos proyectos de DPS"
+        },
+        {
+            "name": "keywords_site",
+            "value": "Template DPS"
+        },
+        {
+            "name": "author_site",
+            "value": "Digitalproserver"
+        },
+        {
+            "name": "domain",
+            "value": "${scheme}:\/\/template.test"
+        },
+        {
+            "name": "domain_image",
+            "value": "${scheme}:\/\/media.test\/template"
+        },
+        {
+            "name": "domain_search",
+            "value": "${scheme}:\/\/template.test"
+        },
+        {
+            "name": "image_placeholder",
+            "value": "${scheme}:\/\/template.test\/_templates\/globals\/img\/placeholder.png"
+        },
+        {
+            "name": "image_logo",
+            "value": "${scheme}:\/\/template.test\/_templates\/globals\/img\/logo.jpg"
+        },
+        {
+            "name": "fb_page_url",
+            "value": "https:\/\/www.facebook.com\/template.test\/"
+        },
+        {
+            "name": "x_page_url",
+            "value": "https:\/\/x.com\/template.test"
+        },
+        {
+            "name": "x_page_user",
+            "value": "@template.test"
+        },
+        {
+            "name": "in_page_url",
+            "value": "https:\/\/www.instagram.com\/template.test\/"
+        },
+        {
+            "name": "yt_page_url",
+            "value": "https:\/\/www.youtube.com\/@template.test"
+        },
+        {
+            "name": "tk_page_url",
+            "value": "https:\/\/www.tiktok.com\/@template.test?lang=es"
+        },
+        {
+            "name": "gg_news_page_url",
+            "value": ""
+        },
+        {
+            "name": "analytics",
+            "value": "G-TFCNNMQNYN"
+        },
+        {
+            "name": "tag_manager",
+            "value": "GTM-K2XXQK9D"
+        },
+        {
+            "name": "fb_app_id",
+            "value": ""
+        },
+        {
+            "name": "fb_page_id",
+            "value": ""
+        },
+        {
+            "name": "rudo_video_url",
+            "value": "\/\/rudo.video"
+        },
+        {
+            "name": "url_post",
+            "value": "${domain}${segment_url}"
+        },
+        {
+            "name": "name_site_sharing",
+            "value": "Template DPS"
+        },
+        {
+            "name": "global_url_ajax",
+            "value": "${scheme}:\/\/template.test\/_includes\/ajax\/ajax.php"
+        },
+        {
+            "name": "title_site",
+            "value": "Template DPS"
+        },
+        {
+            "name": "app_url_apple",
+            "value": ""
+        },
+        {
+            "name": "app_url_android",
+            "value": ""
+        },
+        {
+            "name": "consent_mode",
+            "value": "0"
+        }
+    ],
+    "custom_ssi": "<!--#if expr=\"$user_agent_client=\/iPhone\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/iPod\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Android\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Symbian\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Blackberry\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Opera Mini\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Opera Mobi\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/webOS\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Fennec\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/WindowsCE\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/IEMobile\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#elif expr=\"$user_agent_client=\/Googlebot-Mobile\/\" -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#else -->\r\n\r\n  <!--#set var=\"view_desktop\" value=\"1\" -->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n<!--#if expr=\"$query_vars = \/show_mobile=1\/\" -->\r\n\r\n    <!--#set var=\"view_desktop\" value=\"0\" -->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n<!--#if expr=\"$view_desktop = \/0\/\" -->\r\n\r\n    <!--#set var=\"path_relative_templates\" value='${path_relative_templates}\/mobile'-->\r\n\r\n  \t<!--#set var=\"path_relative_global_templates\" value='${path_relative_global_templates}\/mobile'-->\r\n\r\n<!--#else -->\r\n\r\n  <!--#set var=\"path_relative_templates\" value='${path_relative_templates}\/desktop'-->\r\n\r\n \t<!--#set var=\"path_relative_global_templates\" value='${path_relative_global_templates}\/desktop'-->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n<!--#set var=\"show_amp\" value=\"\" -->\r\n\r\n<!--#if expr=\"$query_vars = \/amp=1\/\" -->\r\n\r\n    <!--#set var=\"show_amp\" value=\"1\" -->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n<!--#if expr=\"$show_amp = 1\" -->\r\n\r\n  <!--#set var=\"url_redirect\" value=\"2\" -->\r\n\r\n  <!--#include virtual='${path_relative_templates}\/content_amp.html' -->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n<!--#if expr=\"$post_type = page\" -->\r\n\r\n  <!--#set var=\"url_redirect\" value=\"2\" -->\r\n\r\n  <!--#include virtual='${path_relative_templates}\/page.html' -->\r\n\r\n<!--#endif -->\r\n\r\n\r\n\r\n\r\n\r\n<!--#if expr=\"$url_redirect = 1\" -->\r\n\r\n\t<!--#include virtual='redirect.html' -->\r\n\r\n<!--#elif expr=\"$url_redirect = 0\" -->\r\n\r\n    <!--#include virtual='${path_relative_templates}\/content.html' -->\r\n\r\n<!--#elif expr=\"$error_page = 1\" -->\r\n\r\n    <!--#include virtual='${path_relative_templates}\/content_error.html' -->\r\n\r\n<!--#else -->\r\n\r\n<!--#endif -->"
+}

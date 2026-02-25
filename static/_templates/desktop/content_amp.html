@@ -1,0 +1,254 @@
+<!doctype html>
+<html amp lang="es">
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://cdn.ampproject.org/v0.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.14.0/css/all.css" integrity="sha384-HzLeBuhoNPvSl5KYnjx0BT+WB0QEEqLprO+NBkkk5gbc67FTaL7XIGa2w1L0Xbgc" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width">
+    <script async custom-element="amp-social-share" src="https://cdn.ampproject.org/v0/amp-social-share-0.1.js"></script>
+    <script type='text/javascript' src='https://cdn.ampproject.org/v0/amp-analytics-0.1.js' async custom-element="amp-analytics"></script>
+    <script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
+    <!--#echo encoding="none" var="post_scripts_amp" default="" -->
+    <!--#if expr="$dps_rudo_amp_script" -->
+        <!--#echo encoding="none" var="dps_rudo_amp_script" default="" -->
+    <!--#endif-->
+
+    <title><!--#echo encoding="none" var="post_title" default="" --> - <!--#echo encoding="none" var="name_site" default="" --></title>
+
+    <link rel="canonical" href='<!--#echo encoding="url" var="url_post" default="" -->' >
+    
+    <script type="application/ld+json">
+        {
+            "@context": "http://schema.org",
+            "@type": "NewsArticle",
+            "mainEntityOfPage":"<!--#echo encoding='url' var='url_post' default='' -->",
+            "headline": "<!--#echo encoding='none' var='post_title' default='' -->",
+            "datePublished": "<!--#echo encoding="none" var='post_fecha_raw' default='' -->",
+            "publisher": {
+                "@type": "Organization",
+                "name": "<!--#echo encoding='none' var='name_site' default='' -->",
+                "logo": {
+                "@type": "ImageObject",
+                "url": "<!--#echo encoding='none' var='domain' default='' --><!--#echo encoding='none' var='path_relative_templates' default="" -->/includes/img/amp/logo.png",
+                "width": 112,
+                "height": 88
+                }
+            },
+            "image": {
+                "@type":"ImageObject",
+                "url":"<!--#echo encoding='none' var='domain_image' default='' -->/<!--#echo encoding='none' var='noticia_740x430' default='' -->",
+                "width":740,
+                "height":430
+            }
+        }
+    </script>
+
+    <style amp-boilerplate>body{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}@-webkit-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-moz-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-ms-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@-o-keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}@keyframes -amp-start{from{visibility:hidden}to{visibility:visible}}</style><noscript><style amp-boilerplate>body{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}</style></noscript>
+    <style amp-custom>
+      :root{
+      --body-bg-color: #fff;
+      --default-text-color: #1a1414;
+      --footer-bg-color: #2b2b2b;
+      --highlight-color: #36382E;
+      --permalink-color: blue;
+      --default-font-family: "Roboto", sans-serif;
+      }
+      *,*:before,*:after{box-sizing:border-box;}
+      body{margin:0;font-family:var(--default-font-family);color:var(--default-text-color);line-height:1.15; background-color: var(--body-bg-color);}
+      a{color:inherit;text-decoration:none;}
+      .main-header{background-color:#007099;height:65px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;box-shadow:0 0 1em rgba(0,0,0,.5);z-index:100}
+      .main-article__header{padding:1em;}
+      .main-article__bag{position:relative;padding:.5em .8em;background-color:var(--highlight-color);font-size:.8em;text-transform:uppercase;font-weight:900;display:inline-block;border-color:var(--highlight-color); border-radius: .2em; color: #fff; }
+      .main-article__title{text-transform:uppercase;font-weight:900; font-size: 1.3em; line-height:1.25em; margin-top:.5em; margin-bottom:.5em;}
+      .main-article__info{font-weight:700;color:#7f8180;font-size:.82em; margin-top:0; margin-bottom:0;}
+      .main-article__info .far{font-weight:400;font-size: 1.2em; margin-right:.3ch;}
+      .main-article__image{height:182px; width:100%;}
+      .main-article__image img{object-fit:cover;object-position:top center;}
+      .main-article-socials{padding:1em 1em 0;justify-content: center; display:flex;}
+      .main-article-socials__item{border-radius:50%; margin-left: .3em; margin-right: .3em;}
+      .main-article__wrapper{padding-left: 1em; padding-right: 1em;}
+      .main-article__text{font-weight:400;line-height:1.4em;}
+      .main-article__text > p > a { color: var(--permalink-color); text-decoration: underline; }
+      .colored-text { color: var(--permalink-color); }
+      .main-article-socials--bottom { border-bottom: 0; padding-top: 0}
+      .main-footer{padding:2.5em 1em 1.5em; color:#fff; background-color: var(--footer-bg-color); margin-top: 1.5em; }
+      .main-footer__logo{display:table;margin-left:auto;margin-right:auto;}
+      .main-footer-item { padding: 1.5em 1em 1em; }
+      .main-footer-item__title{ font-weight: 900; text-transform:uppercase; margin-bottom: .7em; font-size: 1.2em;}
+      .main-footer-item__permalink{ display: flex; align-items: center; font-size: .85em; line-height: 1.5em;}
+      .main-footer-item__text{ margin-top: .8em; margin-bottom: .8em }
+      .main-footer-item__permalink span { font-size: 2em; line-height: 1; width: 1.5em}
+      .main-footer-menu {margin: 0; text-align: center; text-transform: uppercase; line-height: 1.6; font-size: .8em}
+      .main-footer-menu >*:not(:last-child):after { content: " | " }
+      .footer-rss{ padding-left: 0; list-style: none; display: flex; align-items: center; justify-content: center; margin-top: 1.5em; }
+      .footer-rss__item:not(:last-child) { margin-right: .7em; }
+      .the-button { font-size: 1.3em; min-height: 2.2em; min-width: 2.2em; background-color: #fff; color: var(--footer-bg-color); display: inline-flex; border-radius: 50%; align-items: center; justify-content: center; }
+      .the-button .fab { font-size: 1.5em; }
+      .the-button--alt { background-color: transparent; color: #fff}
+      .the-button--alt .fab { font-size: 2.2em; }
+      .main-footer-logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: -1em; max-width: 300px; margin-left: auto; margin-right: auto;margin-top: 2em }
+      .main-footer-logos__item { margin-left: .3em; margin-right: .3em; margin-bottom: 1em; max-width: 30%; width: 100%; }
+      .main-footer-logos__item--alt{ max-width: 45%; }
+      .main-footer-by { margin-top: 2em; display: flex; align-items: center}
+      .main-footer-by__image { min-width: 0; margin-right: .5em; flex-shrink: 0 }
+      .main-footer-by__text { font-size: .8em; line-height: 1.5; }
+      .main-related { padding-left: 1em; padding-right: 1em; margin-top: 2em; }
+      .main-related__header { font-size: 1.4em; text-transform: uppercase; margin-bottom: 1rem; }
+      .main-related__header mark { font-weight: 900; background-color: transparent; }
+      .main-related__body { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 1em; }
+      .main-related__media { position: relative; width: 100%; height: 140px; overflow: hidden; display: block; }
+      .main-related__image { position: absolute; top: 0; left: 0; max-width: 100%; max-height: 100%; }
+      .main-related__image img { object-fit: cover; object-position: top center; }
+      .main-related__item{ min-width: 0; display: flex; flex-direction: column; }
+      .main-related__tag{position:relative;padding:.5em .8em;background-color:var(--highlight-color);font-size:1.1em;text-transform:uppercase;font-weight:900;display:block;border-color:var(--highlight-color); text-align: center; color: #fff; }
+      .main-related__title { padding: .7rem; display: block; font-size: .8em; line-height: 1.4; border-left: 1px solid #f0efef; border-right: 1px solid #f0efef; border-bottom: 1px solid #f0efef; text-transform: uppercase; flex-grow: 1;  }
+      .main-related__media amp-img { position: absolute; top: 0; left: 0; min-width: 100%; min-height: 100%;  }
+      .main-article__excerpt { margin-top: 1rem; margin-bottom: 1.2rem; font-weight: 600; font-size: 1rem; }
+    </style>
+    
+  </head>
+  <body>
+    <header class="main-header">
+      <a href='<!--#echo encoding="url" var="domain" default="" -->' class="main-header__logo" target="_blank" rel="noopener noreferrer">
+        <amp-img
+          alt="Latina"
+          src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/img/latina.svg"
+          width="239"
+          height="37"
+          class="main-header__image"
+        ></amp-img>
+      </a>
+
+    </header>
+
+    <main class="main">
+      <article class="main-article">
+        <header class="main-article__header">
+          <h1 class="main-article__title">
+            <!--#echo encoding="none" var="post_title" default="" -->
+          </h1>
+
+          <p class="main-article__excerpt">
+            <!--#echo encoding="none" var="post_excerpt" default="" -->
+          </p>
+
+          <p class="main-article__info">
+            <span class="far fa-calendar"></span> 
+                <!--#echo encoding="none" var="post_day" default="" -->.<!--#echo encoding="none" var="post_month" default="" -->.<!--#echo encoding="none" var="post_year" default="" --> / <!--#echo encoding="none" var="post_hora" default="" -->
+            &nbsp; <span class="far fa-user"></span> <!--#echo encoding='none' var='post_autor' default='' -->
+          </p>
+        </header>
+
+        <!--#if expr="$large" -->
+
+            <figcaption class="main-article__media">
+            <amp-img
+                src='<!--#echo encoding="none" var="domain_image" default="" --><!--#echo encoding="none" var="large" default="" -->'
+                layout="responsive"
+                width="360"
+                height="182"
+                class="main-article__image"
+            ></amp-img>
+            </figcaption>
+
+        <!--#endif -->
+
+          <div class="main-article__wrapper">
+              <div class="main-article-socials">
+                  <amp-social-share type="facebook" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+                  <amp-social-share type="twitter" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+                  <amp-social-share type="whatsapp" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+              </div>
+
+              <div class="main-article__text">
+                <!--#echo encoding="none" var="post_content_amp" default="" -->
+                <!--#if expr="$dps_rudo_amp" -->
+                <p><!--#echo encoding="none" var="dps_rudo_amp" default="" --></p>
+                <!--#endif -->
+              </div>
+          </div>
+
+          <div class="main-article-socials main-article-socials--bottom">
+              <amp-social-share type="facebook" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+              <amp-social-share type="twitter" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+              <amp-social-share type="whatsapp" class="main-article-socials__item" width="36" height="36"></amp-social-share>
+          </div>
+      </article>
+
+    </main>
+
+    <footer class="main-footer">
+      <!-- <a href="#" class="main-footer__logo">
+        <amp-img
+          src="http://placehold.it/147x128/"
+          width="147"
+          height="128"
+        ></amp-img>
+      </a> -->
+
+      <div class="main-footer-item">
+        <div class="main-footer-item__title">Contacto</div>
+
+        <a href="#" target="_blank" class="main-footer-item__permalink">
+          <span class="fas fa-map-marker-alt"></span>
+
+          <p class="main-footer-item__text">
+            Av. San Felipe 968 Jesús María.
+          </p>
+        </a>
+
+        <a href="tel:+56969196517" class="main-footer-item__permalink">
+          <span class="fas fa-phone-alt"></span>
+
+          <p class="main-footer-item__text">219 1000</p>
+        </a>
+      </div>
+
+        <!-- <p class="main-footer-menu">
+          <strong>Acerca de {site}</strong>
+          <a href="#">QUIÉNES SOMOS</a>
+          <a href="#">CONTACTO</a>
+          <a href="#">POLÍTICA DE USO Y PRIVACIDAD</a>
+          <a href="#">FRECUENCIAS</a>
+          <a href="#">POLÍTICAS</a>
+          <a href="#">COMERCIALES</a>
+          <a href="#">ACCIONISTAS</a>
+          <a href="#">TARIFA</a>
+          <a href="#">PUBLICIDAD</a>
+          <a href="#">ELECTORAL</a>
+        </p> -->
+
+        <ul class="footer-rss">
+          <li class="footer-rss__item">
+            <a href="<!--#echo encoding='url' var='fb_page_url' default='' -->" target="_blank" class="the-button">
+              <span class="fab fa-facebook-f"></span>
+            </a>
+          </li>
+          <li class="footer-rss__item">
+            <a href="<!--#echo encoding='url' var='tw_page_url' default='' -->" target="_blank" class="the-button">
+              <span class="fab fa-twitter"></span>
+            </a>
+          </li>
+          <li class="footer-rss__item">
+            <a href="<!--#echo encoding='url' var='in_page_url' default='' -->" target="_blank" class="the-button">
+              <span class="fab fa-instagram"></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- <div class="main-footer-by">
+          <amp-img
+            class="main-footer-by__image"
+            src="http://placehold.it/65x65/"
+            width="65"
+            height="65"
+          ></amp-img>
+
+          <div class="main-footer-by__text">
+            {address} | Teléfono: 56-2-1234 56 78
+          </div>
+        </div> -->
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+<header class="main-header" data-type="sticky">
+  <div class="main-header__container | u-container">
+    <div class="main-header__content | main-header-content">
+      <button class="main-header__bars | main-header-bars | u-button | js-toggle-menu" data-type="square" title="Menú desplegable">
+        <svg width="20" height="20" style="--w: 1.375rem;">
+          <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#bars"></use>
+        </svg>
+      </button>
+
+      <a href="/" class="main-header__logo | main-header-logo" title="Ir al inicio">
+        <img
+          src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/cnn.svg"
+          alt="CNN Chile"
+          class="main-header-logo__image | u-img"
+          width="48"
+          height="33"
+          style="--w: 3rem;"
+        >
+      </a>
+
+      <!-- Menu Central -->
+      <!--#include file="${path_relative_templates}/sections/generated/menus/main_menu.html" -->
+
+      <div class="main-header__form | main-header-form">
+        <button class="main-header-form__button | main-header-form-button | u-button | js-toggle-menu" data-type="square" data-size="small" title="Boton Buscar">
+          <svg width="17" height="17" style="--w: 1.375rem;">
+            <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#search"></use>
+          </svg>
+        </button>
+      </div>
+
+      <a href="#" class="main-header__button | the-button" data-hover="gray" title="Señal en Vivo">
+        <div class="u-record-icon"></div>
+        En Vivo
+      </a>
+
+      <a href="#" class="main-header__button | the-button" data-theme="primary" data-hover="primary-light" title="Radio">
+        Radio
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<div class="main-overlay">
+  <div class="main-overlay__content">
+    <header class="main-overlay__header">
+      <a href="#" class="main-overlay__logo | main-overlay-logo">
+        <img
+          src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/cnn.svg"
+          alt="CNN Chile"
+          class="main-overlay-logo__image | u-img"
+          width="48"
+          height="33"
+          style="--w: 3rem;"
+        >
+      </a>
+
+      <button
+        class="main-overlay__button | main-overlay-button | u-button | js-toggle-menu"
+        data-type="square"
+        data-size="small"
+        title="Boton cerrar menú"
+      >
+        <svg width="20" height="20" style="--w: 1.375rem;">
+          <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#close"></use>
+        </svg>
+      </button>
+    </header>
+
+    <div class="main-overlay__body">
+      <form class="main-overlay__form | main-overlay-form | js-header-form js_search_form">
+        <input
+          type="text"
+          name="search"
+          id="search"
+          placeholder="Buscar..."
+          aria-label="campo de busqueda"
+          class="main-overlay-form__input | js_search_input"
+        >
+      </form>
+
+      <!-- Menu Humburguesa -->
+      <!--#include file="${path_relative_templates}/sections/generated/menus/hamburguesa_menu.html" -->
+      
+    </div>
+  </div>
+</div>
+
+

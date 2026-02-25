@@ -1,0 +1,113 @@
+[
+    {
+        "key": "group_65a6ac8419042",
+        "title": "Opciones Single",
+        "fields": [
+            {
+                "key": "field_65a97e1ec6dca",
+                "label": "Opciones Single",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "left",
+                "endpoint": 0
+            },
+            {
+                "key": "field_668695a0940c1",
+                "label": "Video Youtube",
+                "name": "_video_destacado_youtube",
+                "aria-label": "",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_668d28d2e336d",
+                "label": "Player a destacar",
+                "name": "_tipo_player",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Use este campo solo si la entrada cambia entre player de rudo y player de youtube",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_668695a0940c1",
+                            "operator": "!=empty"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "youtube": "Youtube",
+                    "rudo": "Rudo"
+                },
+                "default_value": false,
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 0,
+                "ui": 1,
+                "ajax": 0,
+                "placeholder": ""
+            },
+            {
+                "key": "field_65a97e37c6dcb",
+                "label": "Fuente externa",
+                "name": "_single_fuente_externa",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "El contenido ha sido conseguido de alguna fuente externa (ejm: EFE, Andina , etc)",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui_on_text": "",
+                "ui_off_text": "",
+                "ui": 1
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]

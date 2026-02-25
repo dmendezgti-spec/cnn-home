@@ -1,0 +1,52 @@
+<!--#set var="is_portada_page" value="1" -->
+<!--#set var="hero_image" value="{{hero_image}}" -->  
+<!--#set var="page_portada_name" value="{{rtb_category_name}}" -->
+<!--#set var="page_portada_slug" value="{{rtb_category_slug}}" -->
+<!--#set var="page_portada_description" value="{{rtb_category_description}}" -->
+
+<!--#set var="programa_presentador" value="{{rtb_programa_presentador}}" -->
+
+<!--#set var="data_between_category_ld_json" value='{{data_between_category_ld_json}}' -->
+<!--#set var="title_seo_category" value="{{rtb_category_title_seo}}" -->
+<!--#set var="description_seo_category" value="{{rtb_category_description_seo}}" -->
+<!--#set var="image_category" value="{{rtb_category_image}}" -->
+<!--#set var="image_category_height" value="{{rtb_category_image_height}}" -->
+<!--#set var="image_category_width" value="{{rtb_category_image_width}}" -->
+
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+
+<main class="main">
+  <div class="main__container | u-container">
+    <article class="main-article | mob:py-start-20 mob:my-end-32 | desk:py-start-32 desk:my-end-64" >
+      <header class="main-article__header | main-article-heading | mob:my-end-24 | desk:my-end-36" >
+        <h1 class="main-article-heading__title | the-title" data-style="inner" >
+          {{rtb_category_title}}
+        </h1>
+      </header>
+
+      <div class="main-article__body">
+        <div class="_row" style="--desk-col-gap: var(--space-6);">
+
+          {{html_posts_category_list}}
+
+          <!-- LATERAL -->
+          <!--#include virtual='${path_relative_templates}/sections/generated/singles/lateral.html' -->
+
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+
+<script id="segmentation_js_vars">
+
+  var global_section          = '<!--#echo encoding="none" var="page_portada_slug" default="" -->';
+  var global_device           = "mobile";
+
+  var global_post_id = '';
+
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

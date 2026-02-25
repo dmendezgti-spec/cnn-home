@@ -1,0 +1,121 @@
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+<!--#set var="concurso" value="1" -->
+
+<style>
+    .trap_dps{
+      display: none;
+    }
+
+    .loader {
+      font-size: 20px;
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      position: relative;
+      text-indent: -9999em;
+      animation: mulShdSpin 1.1s infinite ease;
+      transform: translateZ(0);
+    }
+    @keyframes mulShdSpin {
+      0%,
+      100% {
+        box-shadow: 0em -2.6em 0em 0em #ffffff, 1.8em -1.8em 0 0em rgba(255,255,255, 0.2), 2.5em 0em 0 0em rgba(255,255,255, 0.2), 1.75em 1.75em 0 0em rgba(255,255,255, 0.2), 0em 2.5em 0 0em rgba(255,255,255, 0.2), -1.8em 1.8em 0 0em rgba(255,255,255, 0.2), -2.6em 0em 0 0em rgba(255,255,255, 0.5), -1.8em -1.8em 0 0em rgba(255,255,255, 0.7);
+      }
+      12.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.7), 1.8em -1.8em 0 0em #ffffff, 2.5em 0em 0 0em rgba(255,255,255, 0.2), 1.75em 1.75em 0 0em rgba(255,255,255, 0.2), 0em 2.5em 0 0em rgba(255,255,255, 0.2), -1.8em 1.8em 0 0em rgba(255,255,255, 0.2), -2.6em 0em 0 0em rgba(255,255,255, 0.2), -1.8em -1.8em 0 0em rgba(255,255,255, 0.5);
+      }
+      25% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.5), 1.8em -1.8em 0 0em rgba(255,255,255, 0.7), 2.5em 0em 0 0em #ffffff, 1.75em 1.75em 0 0em rgba(255,255,255, 0.2), 0em 2.5em 0 0em rgba(255,255,255, 0.2), -1.8em 1.8em 0 0em rgba(255,255,255, 0.2), -2.6em 0em 0 0em rgba(255,255,255, 0.2), -1.8em -1.8em 0 0em rgba(255,255,255, 0.2);
+      }
+      37.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.2), 1.8em -1.8em 0 0em rgba(255,255,255, 0.5), 2.5em 0em 0 0em rgba(255,255,255, 0.7), 1.75em 1.75em 0 0em #ffffff, 0em 2.5em 0 0em rgba(255,255,255, 0.2), -1.8em 1.8em 0 0em rgba(255,255,255, 0.2), -2.6em 0em 0 0em rgba(255,255,255, 0.2), -1.8em -1.8em 0 0em rgba(255,255,255, 0.2);
+      }
+      50% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.2), 1.8em -1.8em 0 0em rgba(255,255,255, 0.2), 2.5em 0em 0 0em rgba(255,255,255, 0.5), 1.75em 1.75em 0 0em rgba(255,255,255, 0.7), 0em 2.5em 0 0em #ffffff, -1.8em 1.8em 0 0em rgba(255,255,255, 0.2), -2.6em 0em 0 0em rgba(255,255,255, 0.2), -1.8em -1.8em 0 0em rgba(255,255,255, 0.2);
+      }
+      62.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.2), 1.8em -1.8em 0 0em rgba(255,255,255, 0.2), 2.5em 0em 0 0em rgba(255,255,255, 0.2), 1.75em 1.75em 0 0em rgba(255,255,255, 0.5), 0em 2.5em 0 0em rgba(255,255,255, 0.7), -1.8em 1.8em 0 0em #ffffff, -2.6em 0em 0 0em rgba(255,255,255, 0.2), -1.8em -1.8em 0 0em rgba(255,255,255, 0.2);
+      }
+      75% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.2), 1.8em -1.8em 0 0em rgba(255,255,255, 0.2), 2.5em 0em 0 0em rgba(255,255,255, 0.2), 1.75em 1.75em 0 0em rgba(255,255,255, 0.2), 0em 2.5em 0 0em rgba(255,255,255, 0.5), -1.8em 1.8em 0 0em rgba(255,255,255, 0.7), -2.6em 0em 0 0em #ffffff, -1.8em -1.8em 0 0em rgba(255,255,255, 0.2);
+      }
+      87.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(255,255,255, 0.2), 1.8em -1.8em 0 0em rgba(255,255,255, 0.2), 2.5em 0em 0 0em rgba(255,255,255, 0.2), 1.75em 1.75em 0 0em rgba(255,255,255, 0.2), 0em 2.5em 0 0em rgba(255,255,255, 0.2), -1.8em 1.8em 0 0em rgba(255,255,255, 0.5), -2.6em 0em 0 0em rgba(255,255,255, 0.7), -1.8em -1.8em 0 0em #ffffff;
+      }
+    }
+
+</style>
+
+<!-- Pantalla de espera -->
+<div id="loading-screen" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; text-align: center; color: white; font-size: 20px; justify-content: center; align-items: center;">
+  <span class="loader"></span>
+</div>
+
+<main class="js-link-static | main | mobile:margin-block-20 desktop:margin-block-24">
+    <div class="main__container | u-container">
+
+      <div class="_row | mobile:margin-block-end-20 | desktop:margin-block-end-52" style="--desktop-column-gap: 5rem;">
+        <article class="_col-md-8">
+
+            <img src='<!--#echo encoding="none" var="domain_image" default="" --><!--#echo encoding="none" var="post_image" default="" -->' alt="{title}" width="859" height="800" class="info-card__image " style="--aspect-ratio: 16/9; object-fit: fill !important;" loading="lazy"/>
+
+        </article>
+
+        <aside class="_col-md-4">
+          <header class="the-header the-header--alt-border the-header--medium the-header--black | u-text-uppercase | mobile:margin-block-end-12 desktop:margin-block-end-24">
+            <h3 class="the-header__title"> ¡Deja tus datos acá y participa!</h3>
+          </header>
+
+          <!--#echo encoding="none" var="post_content" default="" -->
+
+        </aside>
+      </div>
+    </div>
+</main>
+
+<script id="segmentation_js_vars">
+  var global_url_post        = '<!--#echo encoding="url" var="url_post" default="" -->';
+  var global_publicador_name = '<!--#echo encoding="none" var="post_autor" default="" -->';
+  var global_post_segment_url = '<!--#echo encoding="url" var="segment_url" default="" -->';
+  var global_in_single       = true;
+
+  var global_section          = 'page';
+  var global_device           = "desktop";
+
+  var global_post_id          = '';
+</script>
+
+<script>
+
+  const form = document.querySelector('#js_form_to_send');
+  const brElements = form.querySelectorAll('br');
+  const pElements = form.querySelectorAll('p');
+
+  // Recorre y elimina cada <br>
+  brElements.forEach(br => br.remove());
+
+  pElements.forEach(p => {
+    // Mueve todos los hijos de <p> (su contenido) al padre del <p>
+    while (p.firstChild) {
+        p.parentNode.insertBefore(p.firstChild, p);
+    }
+    // Elimina la etiqueta <p>
+    p.remove();
+  });
+
+</script>
+
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->
+
+<script>
+  $("#rut")
+  .rut({formatOn: 'keyup', validateOn: 'keyup'})
+  .on('rutInvalido', function(){ 
+    $(this).parents(".control-group").addClass("error")
+  })
+  .on('rutValido', function(){ 
+    $(this).parents(".control-group").removeClass("error")
+  });
+</script>

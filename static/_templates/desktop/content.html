@@ -1,0 +1,21 @@
+<!--#set var="ads_section" value="single_page" -->
+<!--#set var="is_single_page" value="1" -->
+<!--#set var="ads_refresh" value="false" -->
+
+<!--#if expr="$medium_large" -->
+    <!--#set var='post_image' value='${medium_large}' -->
+<!--#endif -->
+
+<!--#set var="hero_image" value="${domain_image}${post_image}" -->
+
+<!--#set var="chartbeat_section" value="${category_url_slug}" --> 
+<!--#set var="chartbeat_autor" value="${post_autor}" --> 
+
+
+<!--#if expr="$post_format=video" -->
+    <!--#include virtual='${path_relative_templates}/singles/video.html' -->
+<!--#elif expr="$post_format=image" -->
+    <!--#include virtual='${path_relative_templates}/singles/reportaje.html' -->
+<!--#else -->
+    <!--#include virtual='${path_relative_templates}/singles/default.html' -->
+<!--#endif -->

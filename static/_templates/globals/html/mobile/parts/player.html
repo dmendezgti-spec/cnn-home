@@ -1,0 +1,133 @@
+<div class="main-player main-player--fixed">
+    <img src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/logo.png"
+      alt="Radio Universo" class="main-player__image | u-img" width="147" height="39" style="--mob-w: 6.75rem; --desk-w: 9.1875rem;" >
+    <div class="main-player__content">
+    <strong class="main-player__title">Al aire</strong>
+    <p class="main-player__subtitle | u-text:uppercase">Universo</p>
+    </div>
+    <div class="main-player__controls main-player-controls">
+    <button class="main-player-controls__item main-player-arrow" title="Reproducir Anterior" style="visibility: hidden;">
+        <svg class="main-player-controls__icon | u-img" width="15" height="14" style="--mob-w: 0.6875rem; --desk-w: 0.9375rem;" >
+          <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#rewind"></use>
+        </svg>
+    </button>
+    <button class="main-player-controls__item main-player-button" title="Boton Reproducir / Pausar">
+        <svg class="main-player-button__icon | u-img" width="19" height="24" style="--mob-w: 0.875rem; --desk-w: 1.1875rem;" >
+          <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#play"></use>
+        </svg>
+    </button>
+    <button class="main-player-controls__item main-player-arrow" title="Reproducir Siguiente" style="visibility: hidden;">
+        <svg class="main-player-controls__icon | u-img" width="16" height="14" style="--mob-w: 0.76rem; --desk-w: 1rem;" >
+          <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#forward"></use>
+        </svg>
+    </button>
+    </div>
+</div>
+
+<script>
+  const radios = {
+
+    // valparaiso: { name: "Valparaíso", url: "https://redirector.dps.live/p7valparaiso/aac/icecast.audio" },
+    // concepcion: { name: "Concepción", url: "https://redirector.dps.live/p7concepcion/aac/icecast.audio" },
+    // losangeles: { name: "Los Ángeles", url: "https://redirector.dps.live/p7losangeles/mp3/icecast.audio" },
+    // temuco: { name: "Temuco", url: "https://redirector.dps.live/p7temuco/aac/icecast.audio" },
+    // osorno: { name: "Osorno", url: "https://redirector.dps.live/p7osorno/aac/icecast.audio" },
+    // valdivia: { name: "Valdivia", url: "https://redirector.dps.live/p7valdivia/aac/icecast.audio" },
+    // puertomontt: { name: "Puerto Montt", url: "https://redirector.dps.live/p7puertomontt/aac/icecast.audio" },
+    default: { name: "Radio Universo", url: "https://unlimited3-cl.dps.live/universo/aac/icecast.audio" },
+
+  };
+  const audio = new Audio();
+//   const select = document.getElementById("radio-select");
+  const playBtn = document.querySelector(".main-player-button");
+  const prevBtn = document.querySelector(".main-player-arrow");
+  const nextBtn = document.querySelector(".main-player-arrow");
+  let isPlaying = false;
+  const radioKeys = Object.keys(radios);
+  let currentIndex = radioKeys.indexOf('default');
+//   let currentIndex = radioKeys.indexOf(select.value);
+  // SVGs
+
+  const svgPlay = `
+    <svg class="main-player-button__icon | u-img" width="19" height="24" style="--mob-w: 0.875rem; --desk-w: 1.1875rem;" >
+        <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#play"></use>
+    </svg>`;
+
+  const svgPause = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" >
+        <path fill="currentColor" d="M12 6h-2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m10 0h-2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2"/>
+    </svg>`;
+
+  // 📻 Cargar emisora actual
+  function loadRadio() {
+    const key = radioKeys[currentIndex];
+    const station = radios[key];
+    audio.src = station.url;
+    // select.value = key;
+    // console.log(`🎧 Reproduciendo: ${station.name}`);
+  }
+
+  // ▶️ Reproducir / Pausar
+  function togglePlay() {
+
+    if (isPlaying) {
+      audio.pause();
+      playBtn.innerHTML = svgPlay;
+    } else {
+      audio.play();
+      playBtn.innerHTML = svgPause;
+    }
+
+    isPlaying = !isPlaying;
+  }
+
+  // ⏮ Anterior emisora
+  function prevRadio() {
+    currentIndex = (currentIndex - 1 + radioKeys.length) % radioKeys.length;
+    loadRadio();
+    if (isPlaying) audio.play();
+  }
+
+  // ⏭ Siguiente emisora
+  function nextRadio() {
+    currentIndex = (currentIndex + 1) % radioKeys.length;
+    loadRadio();
+    if (isPlaying) audio.play();
+  }
+
+  // 📩 Leer parámetro ?radio=
+
+  function getRadioFromURL() {
+
+    const params = new URLSearchParams(window.location.search);
+    const radioParam = params.get("radio").replace('/','');
+    if (radioParam && radios[radioParam]) {
+
+      currentIndex = radioKeys.indexOf(radioParam);
+      loadRadio();
+      // Si quieres que se reproduzca automáticamente: (EL NAVEGADOR BLOQUEA LAS REPRODUCIONES AUTOMATICAS)
+
+      // audio.play();
+      // playBtn.innerHTML = svgPause;
+      // isPlaying = true;
+    }
+
+  }
+
+  // Cambio manual desde el select
+
+//   select.addEventListener("change", () => {
+
+//     currentIndex = radioKeys.indexOf(select.value);
+//     loadRadio();
+//     if (isPlaying) audio.play();
+//   });
+  playBtn.addEventListener("click", togglePlay);
+  prevBtn.addEventListener("click", prevRadio);
+  nextBtn.addEventListener("click", nextRadio);
+  playBtn.innerHTML = svgPlay;
+  // Inicialización
+
+  loadRadio();
+//   getRadioFromURL();
+</script>

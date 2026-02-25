@@ -1,0 +1,16 @@
+<!--#set var="is_page" value="1" -->
+<!--#set var="html_content" value="" -->
+
+<!--#if expr="$post_slug=programacion" -->
+    <!--#include virtual='${path_relative_templates}/pages/programacion.html' -->
+<!--#elif expr="$post_slug=en-vivo-3" -->
+    <!--#include virtual='${path_relative_templates}/pages/en-vivo-3.html' -->
+<!--#elif expr="$post_slug=agricultura-tv" -->
+    <!--#include virtual='${path_relative_templates}/pages/agricultura-tv.html' -->
+<!--#elif expr="$post_slug=comercial" -->
+    <!--#include virtual='${path_relative_templates}/pages/comercial.html' -->
+<!--#elif expr="$post_slug=concurso" -->
+    <!--#include virtual='${path_relative_templates}/pages/concurso.html' -->
+<!--#else -->
+    <!--#include virtual='${path_relative_templates}/pages/default.html' -->
+<!--#endif-->

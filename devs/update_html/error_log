@@ -1,0 +1,36 @@
+[10-Sep-2024 12:43:49 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dpsDsh_getFrontUrl() in /home2/rag921/public_html/cron_templates/update_html/update_html.php:51
+Stack trace:
+#0 {main}
+  thrown in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 51
+[10-Sep-2024 12:45:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dpsDsh_getFrontUrl() in /home2/rag921/public_html/cron_templates/update_html/update_html.php:51
+Stack trace:
+#0 {main}
+  thrown in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 51
+[10-Sep-2024 12:49:00 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dpsDsh_getFrontUrl() in /home2/rag921/public_html/cron_templates/update_html/update_html.php:51
+Stack trace:
+#0 {main}
+  thrown in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 51
+[10-Sep-2024 12:50:01 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dpsDsh_getFrontUrl() in /home2/rag921/public_html/cron_templates/update_html/update_html.php:51
+Stack trace:
+#0 {main}
+  thrown in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 51
+[10-Sep-2024 12:52:01 UTC] PHP Warning:  count(): Parameter must be an array or an object that implements Countable in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 107
+[10-Sep-2024 16:49:40 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 16777224 bytes) in /home2/rag921/public_html/wp-includes/class-wpdb.php on line 3176
+[10-Sep-2024 16:50:46 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 16777224 bytes) in /home2/rag921/public_html/wp-includes/class-wpdb.php on line 3176
+[10-Sep-2024 16:51:51 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 16777224 bytes) in /home2/rag921/public_html/wp-includes/class-wpdb.php on line 3176
+[10-Sep-2024 16:52:35 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 16777224 bytes) in /home2/rag921/public_html/wp-includes/class-wpdb.php on line 3176
+[10-Sep-2024 16:53:52 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 319
+[11-Sep-2024 11:07:51 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 319
+[11-Sep-2024 11:09:24 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 319
+[11-Sep-2024 11:13:16 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 319
+[11-Sep-2024 14:21:50 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 155648 bytes) in /home2/rag921/public_html/wp-includes/Requests/src/Requests.php on line 742
+[11-Sep-2024 18:35:32 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 20480 bytes) in /home2/rag921/public_html/wp-includes/formatting.php on line 490
+[12-Sep-2024 18:04:28 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 240
+[12-Sep-2024 18:15:23 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 28672 bytes) in /home2/rag921/public_html/wp-includes/formatting.php on line 575
+[12-Sep-2024 19:37:46 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 1179648 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 240
+[12-Sep-2024 19:38:23 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 2359296 bytes) in /home2/rag921/public_html/wp-includes/class-wp-object-cache.php on line 240
+[13-Sep-2024 13:06:41 UTC] PHP Fatal error:  Allowed memory size of 1073741824 bytes exhausted (tried to allocate 8388616 bytes) in /home2/rag921/public_html/wp-includes/class-wpdb.php on line 3176
+[24-Oct-2024 03:23:38 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function dpsDsh_getFrontUrl() in /home2/rag921/public_html/cron_templates/update_html/update_html.php:51
+Stack trace:
+#0 {main}
+  thrown in /home2/rag921/public_html/cron_templates/update_html/update_html.php on line 51

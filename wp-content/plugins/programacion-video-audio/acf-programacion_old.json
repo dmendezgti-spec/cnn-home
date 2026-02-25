@@ -1,0 +1,352 @@
+[
+    {
+        "key": "group_668459772ffc9",
+        "title": "Programacion",
+        "fields": [
+            {
+                "key": "field_66845b3cac5a4",
+                "label": "Activa Bloques (GENERAL)",
+                "name": "programacion_activa",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_668459a9ac59e",
+                "label": "Configuracion Programacion",
+                "name": "configuracion_programacion",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "60",
+                    "class": "",
+                    "id": ""
+                },
+                "collapsed": "",
+                "min": 1,
+                "max": 0,
+                "layout": "block",
+                "button_label": "Agregar Fila",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_668bf9d85317a",
+                        "label": "Activar Bloque (INDIVIDUAL)",
+                        "name": "activar_bloque",
+                        "aria-label": "",
+                        "type": "true_false",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "",
+                        "default_value": 0,
+                        "ui": 1,
+                        "ui_on_text": "",
+                        "ui_off_text": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_669fd572e61fc",
+                        "label": "Nombre Señal",
+                        "name": "nombre_senal",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_668d63ee2bb75",
+                        "label": "Origen",
+                        "name": "origen",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "rudo": "Rudo",
+                            "otro": "URL"
+                        },
+                        "default_value": false,
+                        "allow_null": 0,
+                        "multiple": 0,
+                        "ui": 0,
+                        "return_format": "value",
+                        "ajax": 0,
+                        "placeholder": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_668459e3ac59f",
+                        "label": "Key \/ Vínculo",
+                        "name": "key_audio_rudo",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "70",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_668da54e08d2e",
+                        "label": "Video Banner",
+                        "name": "video_banner",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "considerar que la imagen se mostrara en una dimensión de 300 x 80 px",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_668e7ec1b9516",
+                        "label": "Video Footer",
+                        "name": "video_footer",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "considerar que la imagen se mostrara en una dimensión de 300 x 50 px",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_669578326c488",
+                        "label": "Enlace Video Banner",
+                        "name": "enlace_video_banner",
+                        "aria-label": "",
+                        "type": "url",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_668da54e08d2e",
+                                    "operator": "!=empty"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_6695786b67d75",
+                        "label": "Enlace Video Footer",
+                        "name": "enlace_video_footer",
+                        "aria-label": "",
+                        "type": "url",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_668e7ec1b9516",
+                                    "operator": "!=empty"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_66845a74ac5a0",
+                        "label": "Dias Emisión",
+                        "name": "dias_emision",
+                        "aria-label": "",
+                        "type": "checkbox",
+                        "instructions": "Establezca los dias en los que se publicara",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "domingo": "Dom.",
+                            "lunes": "Lun.",
+                            "martes": "Mar.",
+                            "miércoles": "Mié",
+                            "jueves": "Jue",
+                            "viernes": "Vie",
+                            "sábado": "Sáb"
+                        },
+                        "allow_custom": 0,
+                        "default_value": [],
+                        "layout": "horizontal",
+                        "toggle": 0,
+                        "return_format": "value",
+                        "save_custom": 0,
+                        "parent_repeater": "field_668459a9ac59e"
+                    },
+                    {
+                        "key": "field_6684758e2438a",
+                        "label": "Horario",
+                        "name": "horario",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 1,
+                        "max": 0,
+                        "layout": "block",
+                        "button_label": "Agregar Fila",
+                        "rows_per_page": 20,
+                        "sub_fields": [
+                            {
+                                "key": "field_668475bf2438b",
+                                "label": "Hora de Emision",
+                                "name": "hora_de_emision",
+                                "aria-label": "",
+                                "type": "time_picker",
+                                "instructions": "Establezca Hora de inicio para visualización.",
+                                "required": 1,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": "hora_inicio"
+                                },
+                                "display_format": "g:i a",
+                                "return_format": "H:i:s",
+                                "parent_repeater": "field_6684758e2438a"
+                            },
+                            {
+                                "key": "field_6684763a2438c",
+                                "label": "Hora de termino",
+                                "name": "hora_de_termino",
+                                "aria-label": "",
+                                "type": "time_picker",
+                                "instructions": "Establezca Hora de termino para visualización.",
+                                "required": 1,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "50",
+                                    "class": "",
+                                    "id": "hora_termino"
+                                },
+                                "display_format": "g:i a",
+                                "return_format": "H:i:s",
+                                "parent_repeater": "field_6684758e2438a"
+                            }
+                        ],
+                        "parent_repeater": "field_668459a9ac59e"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "programacion_page",
+                    "operator": "==",
+                    "value": "programacion"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]

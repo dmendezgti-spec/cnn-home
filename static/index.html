@@ -1,0 +1,43 @@
+<!--#set var="is_home_page" value="1" -->
+<!--#set var="query_vars" value="$QUERY_STRING" -->
+<!--#set var="request_uri" value="$REQUEST_URI" -->
+<!--#set var="user_agent_client" value="$HTTP_USER_AGENT" -->
+
+<!--#include virtual='settings.html' -->
+
+
+<!--#if expr="$user_agent_client=/iPhone/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/iPod/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Android/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Symbian/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Blackberry/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Opera Mini/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Opera Mobi/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/webOS/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Fennec/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/WindowsCE/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/IEMobile/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#elif expr="$user_agent_client=/Googlebot-Mobile/" -->
+  <!--#set var="view_desktop" value="0" -->
+<!--#else -->
+  <!--#set var="view_desktop" value="1" -->
+<!--#endif -->
+
+
+
+<!--#if expr="$view_desktop = /0/" -->
+    <!--#include virtual='mobile.html' -->
+<!--#else -->
+    <!--#include virtual='desktop.html' -->
+<!--#endif -->

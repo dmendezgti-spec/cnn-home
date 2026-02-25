@@ -1,0 +1,93 @@
+<!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+
+
+<main class="js-link-static | main | all:margin-block-20">
+  <div class="main-fixed-player | u-aspect-ratio">
+    <button class="main-fixed-player__button | u-reset-button | fa-solid fa-xmark | js-main-fixed-player-button"></button>
+    <iframe src="//rudo.video/live/921tv/volume/0/" class="main-fixed-player__iframe | u-aspect-ratio"></iframe>
+  </div>
+
+  <div class="main__container | u-container">
+    <div class="u-the-banner u-negative-margin u-hide-in-desktop | all:margin-block-end-20">
+      <!-- <img src="https://placehold.co/300x90/yellow/black" alt="{banner}" /> -->
+    </div>
+
+    <section id="brochure-comercial-radio-agricultura" class="main-section | all:margin-block-end-20">
+      <header class="main-section__header the-header the-header--medium the-header--border | all:margin-block-end-16">
+        <h1 class="the-header__title">Brochure Comercial Radio Agricultura</h1>
+      </header>
+
+      <div class="main-section__body">
+        <figure class="info-card">
+          <div class="info-card__media">
+            <img src='<!--#echo encoding="none" var="page_comercial_imagen" default="" -->' alt="{title}" width="859" height="483" class="info-card__image | u-aspect-ratio" style="--aspect-ratio: 16/9;" loading="lazy"/>
+          </div>
+
+          <figcaption class="info-card__caption | all:margin-block-start-20">
+            <a href='<!--#echo encoding="none" var="page_comercial_archivo" default="" -->' class="info-card__button the-button" target="_blank">Descarga aquí</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="all:margin-block-end-20">
+      <header class="the-header the-header--alt-border the-header--medium the-header--black | u-text-uppercase | all:margin-block-end-20">
+        <h3 class="the-header__title">Contacto comercial</h3>
+      </header>
+
+      <form action="" method="post" class="default-form">
+        <div class="default-form__group | all:margin-block-end-12">
+          <label for="email" class="default-form__label">E-mail <span class="u-clr-fg u-fw-700">*</span></label>
+          <input type="email" name="email" id="email" class="default-form__input" spellcheck="false" autocomplete="off" required />
+        </div>
+
+        <div class="default-form__group | all:margin-block-end-12">
+          <label for="nombre" class="default-form__label">Nombre <span class="u-clr-fg u-fw-700">*</span></label>
+          <input type="text" name="nombre" id="nombre" class="default-form__input" spellcheck="false" autocomplete="off" required />
+        </div>
+
+        <div class="default-form__group | all:margin-block-end-12">
+          <label for="apellido" class="default-form__label">Apellido <span class="u-clr-fg u-fw-700">*</span></label>
+          <input type="text" name="apellido" id="apellido" class="default-form__input" spellcheck="false" autocomplete="off" required />
+        </div>
+
+        <div class="default-form__group | all:margin-block-end-12">
+          <label for="celular" class="default-form__label">Celular <span class="u-clr-fg u-fw-700">*</span></label>
+          <input type="text" name="celular" id="celular" class="default-form__input" spellcheck="false" autocomplete="off" required />
+        </div>
+
+        <div class="default-form__group | all:margin-block-end-12">
+          <label for="empresa" class="default-form__label">Empresa <span class="u-clr-fg u-fw-700">*</span></label>
+          <input type="text" name="empresa" id="empresa" class="default-form__input" spellcheck="false" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="default-form__submit the-button | u-text-uppercase | all:margin-block-start-12">Enviar</button>
+      </form>
+    </aside>
+
+    <section id="brochure-por-programas" class="main-section | all:margin-block-end-20">
+      <header class="main-section__header the-header the-header--medium the-header--border | all:margin-block-end-16">
+        <h2 class="the-header__title">Brochure por programas</h2>
+      </header>
+
+      <div class="main-section__body">
+        
+        <div class="js_brochure_programas" data-posts='<!--#echo encoding="none" var="page_comercial_programas" default="" -->'></div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<script id="segmentation_js_vars">
+  var global_url_post        = '<!--#echo encoding="url" var="url_post" default="" -->';
+  var global_publicador_name = '<!--#echo encoding="none" var="post_autor" default="" -->';
+  var global_in_single       = true;
+
+  var global_section          = 'page';
+  var global_device           = "mobile";
+
+  var global_post_id          = '';
+</script>
+
+<!--#include virtual="${path_relative_global_templates}/common_footer.html" -->

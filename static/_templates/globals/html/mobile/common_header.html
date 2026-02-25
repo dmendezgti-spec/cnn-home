@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!--#if expr="$is_home" -->
+
+        <!-- # include virtual="${path_relative_global_templates}/parts/css/home.html" -->
+
+    <!--#elif expr="$is_single_page" -->
+
+        <!--#include virtual="${path_relative_global_templates}/parts/css/single.html" -->
+
+    <!--#elif expr="$is_portada_page" -->
+
+        <!--#include virtual="${path_relative_global_templates}/parts/css/category.html" -->
+
+    <!--#elif expr="$is_page" -->
+
+        <!--#include virtual="${path_relative_global_templates}/parts/css/page.html" -->
+
+    <!--#elif expr="$is_search_page" -->
+
+        <!--#include virtual="${path_relative_global_templates}/parts/css/search.html" -->
+
+    <!--#else -->
+
+        <!-- # include virtual="${path_relative_global_templates}/parts/css/default.html" -->
+
+    <!--#endif -->
+
+    <script type="module" crossorigin src="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/js/main.min.js?v=<!--#echo encoding='none' var='version_scripts' default='' -->"></script>
+
+    <link rel="preload" href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/css/main.min.css?v=<!--#echo encoding='none' var='version_scripts' default='' -->" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+    <link rel="shortcut icon" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="57x57" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="<!--#echo encoding='none' var='path_relative_global_img' default='' -->/apple-touch-icon-180x180.png" />
+
+    <link rel="preload" as="image" href="<!--#echo encoding='none' var='hero_image' default='' -->" fetchpriority="high">
+
+    <noscript><link rel="stylesheet" href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/css/main.min.css?v=<!--#echo encoding='none' var='version_scripts' default='' -->"></noscript>
+
+
+    <link rel="preconnect" href="https://static.chartbeat.com">
+
+    <!--#include virtual="${path_relative_global_templates}/parts/seo_meta_tags.html" -->
+    <!--#include file="${path_relative_global_templates}/parts/datos_estructurados.html" -->
+    <!-- # include file="${path_relative_global_templates}/parts/metrics.html" -->
+
+    <!--#if expr="$embed_instagram" -->
+    <!-- script instagram -->
+    <script  src="https://www.instagram.com/embed.js"></script>
+    <!--#endif -->
+    
+    <!--#if expr="$embed_twitter" -->
+    <!-- script twitter -->
+    <script  src="https://platform.twitter.com/widgets.js"></script>
+    <!--#endif -->
+
+    <style>
+        iframe[src*="youtube"] { max-width: 100%; height: auto; aspect-ratio: 16/9; }
+        iframe[src*="rudo"] { max-width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+        iframe[class*="wp-embedded-content"] {max-width: 100%;position: unset !important;}
+    </style>
+
+    <style>
+
+        <!--#if expr="$is_single_page" -->
+        .js-rtb-real-time{
+            display: flex;
+            justify-content: center;
+        }
+        <!--#endif -->
+
+        /* Estilo para la sección del timeline, usando una clase */
+        .timeline-section {
+            /*max-width: 500px;*/ /* Limitar ancho del contenedor del timeline */
+            margin: 0 auto;
+        }
+
+        /* Contenedor del timeline con altura limitada y scroll vertical */
+        .timeline-container {
+            position: relative;
+            padding-left: 10px;
+            <!--#if expr="$is_single_page" -->
+            height: 1000px; /* Altura limitada */
+            <!--#else -->
+            height: 700px; /* Altura limitada */
+            <!--#endif -->
+            overflow-y: hidden; /* Ocultar scroll para usar swiper */
+            cursor: grab; /* Mostrar cursor de arrastre */
+
+            -webkit-user-select: none; /* Chrome/Safari */
+            -moz-user-select: none; /* Firefox */
+            -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Estándar */
+        }
+
+        .js-iframe-envivo {
+            width: 100%;
+            max-width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: black;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        #btn-play {
+            width: clamp(32px, 15%, 150px);
+            aspect-ratio: 1 / 1;
+            display: block;
+            cursor: pointer;
+            fill: white;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        #btn-play:hover {
+            transform: scale(1.1);
+            opacity: 0.85;
+        }
+    </style>
+
+    <style>
+
+        #modal-ads {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            /* background-color: rgba(0, 0, 0, 0.7); */
+            display: flex; /* Usamos flexbox */
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        #modal-ads 
+        .modal-ads-content {
+            text-align: center;
+            position: relative;
+            height: auto;
+            width: auto;
+            /* max-width: 800px; */
+            margin: 0 auto;
+            /* margin-top: 50px; */
+            background-color: black;
+            text-align: center;
+        }
+
+        #modal-ads 
+        .modal-ads-content 
+        #gpt-passback {
+            display: block;
+        }
+
+        #modal-ads 
+        .modal-ads-content 
+        #modal-ads-close {
+            position: absolute;
+            float: none;
+            text-align: center;
+            width: 100%;
+            width: 100%;
+            text-align: center;
+            color:#fff;
+            display: flex;
+            justify-content: end;
+        }
+
+        #modal-ads 
+        .modal-ads-content 
+        #modal-ads-close  a {
+            color: #fff;
+        }
+
+        
+    </style>
+
+    <style>
+
+      /* Skeleton base */
+      .ad-skeleton {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 16px;
+        align-items: center;
+        background: white;
+        padding: 16px;
+        /* border-radius: 12px; */
+        overflow: hidden;
+      }
+
+      /* Bloques del skeleton */
+      .skeleton-rect {
+        position: relative;
+        background: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.04) 50%, rgba(0,0,0,0.06) 100%);
+        /* border-radius: 8px; */
+        overflow: hidden;
+      }
+
+      .hidden { 
+          /* display: none !important;  */
+          visibility: hidden !important;
+      }
+
+      /* Shimmer (efecto de movimiento) */
+      .skeleton-rect::after {
+        content: "";
+        position: absolute;
+        top: 0; left: -150%;
+        height: 100%;
+        width: 150%;
+        transform: skewX(-20deg);
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+        animation: shimmer 1.4s infinite;
+      }
+
+      @keyframes shimmer {
+        100% {
+            transform: translateX(150%) skewX(-20deg);
+        }
+      }
+
+    </style>
+
+    <!-- # include file="${path_relative_global_templates}/parts/ads_scripts.html" -->
+
+  </head>
+  <body>
+
+    <!-- Google Tag Manager (noscript) -->
+    <!-- <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=<!--#echo encoding='url' var='tag_manager' default='' -->" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript> -->
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- <script type='text/javascript'>
+        //Captura variables para DFP desde la url
+        var getQueryString = function ( field, url ) {
+            var href = url ? url : window.location.href;
+            var reg = new RegExp( '[?&]' + field + '=([^&#]*)', 'i' );
+            var string = reg.exec(href);
+            return string ? string[1] : null;
+        };
+        //Variables Key-Values
+        var dfp_demo = getQueryString('demo');        
+    </script> -->
+
+    <!-- <script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script> -->
+
+    <!--#set var="dfp_data_section" value="portada" -->
+    <!--#set var="dfp_data_tipo" value="portada" -->
+       
+    <!--#if expr="$is_single_page" -->
+        <!--#set var="dfp_data_section" value="${category_url_slug}" -->
+        <!--#set var="dfp_data_tipo" value="interior" -->
+    <!--#elif expr="$is_portada_page" -->
+        <!--#set var="dfp_data_section" value="${page_portada_slug}" -->
+    <!--#elif expr="$post_slug=tvenvivo" -->
+        <!--#set var="dfp_data_section" value="tvenvivo" -->
+        <!--#set var="dfp_data_tipo" value="interior" -->
+    <!--#elif expr="$is_page" -->
+        
+    <!--#elif expr="$is_search_page" -->
+                
+    <!--#endif -->
+
+    <!-- # include virtual="${path_relative_global_templates}/parts/ads_outpage.html" -->
+ 
+    <!--#include virtual="${path_relative_global_templates}/headers/default.html" -->
+
+    <div class="js-content-static"> 

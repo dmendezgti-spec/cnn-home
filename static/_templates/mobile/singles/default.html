@@ -1,0 +1,227 @@
+<!--#set var="html_content" value="" -->
+
+<!--#if expr="$query_vars = /content=basic/" -->
+    <!--#set var="html_content" value="basic" -->
+<!--#endif -->
+
+<!--#if expr="$html_content != basic" -->
+  <!--#include virtual="${path_relative_global_templates}/common_header.html" -->
+<!--#endif -->
+
+<!--#if expr="$html_content != basic" -->
+<div class="js_main_content" style="margin-top: 20px;">
+<!--#endif -->
+  
+  <script id="script-insert">
+    <!--#if expr="$related_posts" -->
+
+      var global_last_posts       = '<!--#echo encoding="none" var="related_posts" default="[]" -->';
+      var json_articles           = new Array();
+      var global_count_articles   = 0;
+      var global_flag             = false;
+      var global_post_id          = '<!--#echo encoding="none" var="post_id" default="" -->';
+      var global_post_slug        = '<!--#echo encoding="none" var="post_slug" default="" -->';
+      var global_post_segment_url = '<!--#echo encoding="url" var="segment_url" default="" -->';
+
+      var global_post_categories  = '<!--#echo encoding="none" var="post_categories" default="[]" -->';
+      global_post_categories      = global_post_categories == '' ? '[]' : global_post_categories; 
+      global_post_categories      = JSON.parse(atob(global_post_categories));
+
+      var global_post_tags  = '<!--#echo encoding="none" var="post_tags" default="[]" -->';
+      global_post_tags      = global_post_tags == '' ? '[]' : global_post_tags; 
+      global_post_tags      = JSON.parse(global_post_tags);
+
+      
+    <!--#endif -->
+  </script>
+
+  <main class="js-link-static js-content-static-scroll | main">
+    <div class="main__container | u-container">
+      <ul class="main-bradcrumbs | mob:my-end-8 | desk:my-end-16 | all:py-16">
+        <li class="main-bradcrumbs__item">
+          <a href='<!--#echo encoding="none" var="domain" default="" -->' class="main-bradcrumbs__link">Inicio</a>
+        </li>
+
+        <div class="js-bradcrumbs" data-item='<!--#echo encoding="none" var="post_categories" default="" -->' style="display: contents;">
+          <div id="skeleton_extra_autores" data-skeleton class="skeleton-rect | main-single__author" style="min-width: 60px; min-height: 16px; "></div>
+          /
+          <div id="skeleton_extra_autores" data-skeleton class="skeleton-rect | main-single__author" style="min-width: 60px; min-height: 16px; "></div>
+        </div>
+
+      </ul>
+
+      <article class="main-article | mob:my-end-32 | desk:my-end-64">
+        <header class="main-article__header | main-article-heading | mob:my-end-24 | desk:my-end-36" >
+          <h1 class="main-article-heading__title | the-title | mob:my-end-16 | desk:my-end-24" data-style="inner" >
+            <!--#echo encoding="none" var="post_title" default="" -->
+          </h1>
+
+          <div class="main-article-heading__footer">
+            <div class="main-article-heading__wrapper">
+              <time datetime='<!--#echo encoding="none" var="post_fecha_update_raw" default="" -->' 
+                data-date='
+                <!--#echo encoding="none" var="update_day" default="" -->-
+                <!--#echo encoding="none" var="update_month" default="" -->-
+                <!--#echo encoding="none" var="update_year" default="" --> 
+                <!--#echo encoding="none" var="update_time" default="" -->' 
+                class="main-article-heading__date | all:my-end-8 | skeleton-rect" style="min-width: 320px; min-height: 16px;">
+              </time>
+
+              <div class="main-article-heading__author" style="display: inline-flex;">
+                By
+                <!--#if expr="$autores_adicionales"-->
+                <div class="_autores" style="min-height: 16px; margin-left: 10px;">
+                  <div id="skeleton_extra_autores" data-skeleton class="skeleton-rect | main-single__author" style="min-width: 380px; min-height: 16px; position: absolute;"></div>
+                  <div class="js-extra-data" data-autores='<!--#echo encoding="none" var="autores_adicionales" default="" -->'></div>
+                </div>
+                <!--#else-->
+                <a href='/autor/<!--#echo encoding="none" var="post_title" default="" -->' class="main-article-heading__link" title='Editor <!--#echo encoding="none" var="post_autor" default="" -->' style="margin-left: 10px;">
+                  <!--#echo encoding="none" var="post_autor" default="" -->
+                </a>
+                <!--#endif-->
+
+              </div>
+            </div>
+
+            <div class="main-article-heading__socials main-socials">
+              <a href='mailto:?subject=Noticia CNN Chile!;body=Mira esta noticia en <!--#echo encoding="url" var="url_post" default="" -->.' target="_blank" title="Compartir por Correo" class="main-socials__link">
+                <svg class="main-socials__icon" width="17" height="17">
+                  <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#send"></use>
+                </svg>
+              </a>
+
+              <a href='https://www.facebook.com/sharer.php?u=<!--#echo encoding="url" var="url_post" default="" -->' target="_blank" title="Compartir en Facebook" class="main-socials__link">
+                <svg class="main-socials__icon" width="17" height="17">
+                  <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#facebook"></use>
+                </svg>
+              </a>
+
+              <a href='https://twitter.com/share?url=<!--#echo encoding="url" var="url_post" default="" -->' target="_blank" title="Compartir en X (antes Twitter)" class="main-socials__link">
+                <svg class="main-socials__icon" width="17" height="17">
+                  <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#x-twitter"></use>
+                </svg>
+              </a>
+
+              <a href="#" id="shareLinkBtn" class="main-socials__link" title="Compartir por">
+                <svg class="main-socials__icon" width="17" height="17">
+                  <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#share"></use>
+                </svg>
+              </a>
+
+              <!-- <a href="#" class="main-socials__link">
+                <i class="main-socials__icon | fa-brands fa-instagram" aria-hidden="true"></i>
+              </a> -->
+            </div>
+          </div>
+        </header>
+
+        <div class="main-article__body">
+          <div class="_row" style="--desk-col-gap: var(--space-6);">
+            <div class="_col-md-offset-3 _col-md-6">
+              <div class="main-article-content | mob:my-end-24 | desk:my-end-32" >
+                <img fetchpriority="high" loading="eager" decoding="async" 
+                  src="<!--#echo encoding='none' var='domain_image' default='' --><!--#echo encoding='none' var='post_image' default='' -->"
+                  alt="<!--#echo encoding='none' var='post_image_alt' default='' -->"
+                  width="640"
+                  height="360"
+                  class="main-article-content__media | u-aspect-ratio"
+                  style="--aspect: 16/9"
+                >
+              </div>
+
+              <div class="main-article__text | main-article-text the-text">
+                
+                <input type="hidden" class="post_id_by_ads" value='<!--#echo encoding="none" var="post_id" default="" -->'>
+
+                <!--#echo encoding="none" var="post_content" default="" -->
+
+              </div>
+
+              <div class="main-socials | all:my-start-16">
+                <a href='mailto:?subject=Noticia CNN Chile!;body=Mira esta noticia en <!--#echo encoding="url" var="url_post" default="" -->.' target="_blank" title="Compartir por Correo" class="main-socials__link">
+                  <svg class="main-socials__icon" width="17" height="17">
+                    <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#send"></use>
+                  </svg>
+                </a>
+
+                <a href='https://www.facebook.com/sharer.php?u=<!--#echo encoding="url" var="url_post" default="" -->' target="_blank" title="Compartir en Facebook" class="main-socials__link">
+                  <svg class="main-socials__icon" width="17" height="17">
+                    <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#facebook"></use>
+                  </svg>
+                </a>
+
+                <a href='https://twitter.com/share?url=<!--#echo encoding="url" var="url_post" default="" -->' target="_blank" title="Compartir en X (antes Twitter)" class="main-socials__link">
+                  <svg class="main-socials__icon" width="17" height="17">
+                    <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#x-twitter"></use>
+                  </svg>
+                </a>
+
+                <a href="#" id="shareLinkBtn" class="main-socials__link" title="Compartir por">
+                  <svg class="main-socials__icon" width="17" height="17">
+                    <use href="<!--#echo encoding='none' var='path_relative_templates' default='' -->/includes/assets/img/sprite.svg#share"></use>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- LATERAL -->
+            <!--#include virtual='${path_relative_templates}/sections/generated/singles/lateral.html' -->
+            
+
+          </div>
+        </div>
+      </article>
+
+      <!-- UP NEXT -->
+      <!--#include virtual='${path_relative_templates}/sections/generated/singles/mas-noticias.html' -->
+      
+    </div>
+  </main>
+
+<!--#if expr="$html_content != basic" -->
+</div>
+<!--#endif -->
+
+<script id="segmentation_js_vars">
+  
+  var datePublished           = '<!--#echo encoding="none" var="post_fecha_raw" default="" -->';
+
+  var global_url_post        = '<!--#echo encoding="url" var="url_post" default="" -->';
+  var global_publicador_name = '<!--#echo encoding="none" var="post_autor" default="" -->';
+  var global_in_single       = true;
+
+  var global_section          = 'single';
+  var global_device           = "mobile";
+  var post_noAds              = '<!--#echo encoding="none" var="no_ads" default="" -->';
+
+  var global_post_id          = '<!--#echo encoding="none" var="post_id" default="" -->';
+  var global_post_categories  = '<!--#echo encoding="none" var="post_categories" default="[]" -->';
+  global_post_categories      = global_post_categories == '' ? '[]' : global_post_categories; 
+  global_post_categories      = JSON.parse(atob(global_post_categories));
+  // global_post_categories      = JSON.parse(global_post_categories);
+
+  var global_url_category     = {
+      id  : parseInt('<!--#echo encoding="none" var="portada_url_id" default="" -->'),
+      name: '<!--#echo encoding="none" var="portada_url_name" default="" -->',
+      slug: '<!--#echo encoding="none" var="portada_url_slug" default="" -->'
+  };
+
+  if(typeof global_url_category !="undefined"){
+      var in_global_post_categories = global_post_categories.findIndex(object => object.id === global_url_category.id);
+  
+      if (in_global_post_categories === -1) {
+          global_post_categories.push(global_url_category);
+      }
+  }
+
+  var global_post_tags  = '<!--#echo encoding="none" var="post_tags" default="[]" -->';
+  global_post_tags      = global_post_tags == '' ? '[]' : global_post_tags; 
+  global_post_tags      = JSON.parse(global_post_tags);
+
+</script>
+
+<!--#if expr="$html_content != basic" -->
+
+  <!--#include virtual="${path_relative_global_templates}/common_footer.html" -->
+  
+<!--#endif -->
